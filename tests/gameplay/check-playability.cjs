@@ -2,6 +2,7 @@ const assert = require('assert');
 const fs = require('fs');
 const vm = require('vm');
 const { createGame, loadManifest, moveToLevel, play, playTree } = require('../support/game-harness.cjs');
+const views = { linear: 'loss', gbm: 'model', svm: 'boundary', kmeans: 'territory', forest: 'vote', nn: 'boundary', cnn: 'features', rnn: 'gradients', lstm: 'memory', transformer: 'embedding' };
 
 function ranges(id) {
   return [...fs.readFileSync(`${id}.html`, 'utf8').matchAll(/<input id="([^"]+)" type="range" min="([^"]+)" max="([^"]+)" value="[^"]+" step="([^"]+)"/g)]
@@ -28,7 +29,7 @@ function run(game, definition, level, values) {
   return false;
 }
 const report = [];
-for (const definition of loadManifest().filter((d) => d.model)) {
+for (const definition of loadManifest().filter((d) => d.smoke)) {
   const inputs = ranges(definition.id);
   const game = createGame(definition);
   // Model-only tests do not need to rasterize fields; all event handlers still run.
@@ -54,7 +55,7 @@ for (const definition of loadManifest().filter((d) => d.model)) {
     }
     assert(run(game, definition, level, values), `${definition.id} L${level + 1}: reachable witness`);
     const solved = read(game, 'JSON.stringify(state)');
-    read(game, 'setView(' + JSON.stringify(definition.id === 'linear' ? 'loss' : definition.id === 'gbm' ? 'model' : definition.id === 'svm' ? 'boundary' : definition.id === 'kmeans' ? 'territory' : definition.id === 'forest' ? 'vote' : definition.id === 'nn' ? 'boundary' : 'prob') + ')');
+    read(game, 'setView(' + JSON.stringify(views[definition.id] || 'prob') + ')');
     assert.strictEqual(read(game, 'JSON.stringify(state)'), solved, 'views must not modify the model');
     assert(clear(game), 'changing view must preserve success indicator');
 
@@ -82,10 +83,15 @@ for (const definition of loadManifest().filter((d) => d.model)) {
       return Array.from({ length: count }, (_, i) => +(input.min + i * input.step).toFixed(8))
         .filter((_, i) => i % stride === 0 || i === count - 1);
     });
-    let wins = 0, trials = 0;
-    for (const a of grid[0]) for (const b of grid[1]) {
-      trials += 1;
-      if (run(game, definition, level, { [inputs[0].selector]: a, [inputs[1].selector]: b })) wins += 1;
+    let candidates = [{}];
+    for (const [index, samples] of grid.entries()) {
+      const { selector } = inputs[index];
+      candidates = candidates.flatMap((candidate) => samples.map((value) => ({ ...candidate, [selector]: value })));
+    }
+    let wins = 0;
+    const trials = candidates.length;
+    for (const values of candidates) {
+      if (run(game, definition, level, values)) wins += 1;
     }
     if (level > 0) {
       assert(wins > 0, `${definition.id} L${level + 1}: grid contains a solution`);
@@ -108,12 +114,54 @@ for (const id of ['gbm', 'linear', 'nn', 'forest']) {
   assert.strictEqual(read(game, 'JSON.stringify(state)'), before, `${id}: automatic training uses the same budget`);
   assert.strictEqual(read(game, 'controller.isAutoRunning()'), false);
 }
+const cnnDefinition = loadManifest().find((definition) => definition.id === 'cnn');
+assert(cnnDefinition, 'cnn: a playable level is registered');
+const cnn = createGame(cnnDefinition);
+const untrained = read(cnn, 'JSON.stringify(state)');
+cnn.element('#stepBtn').listeners.click();
+assert.notStrictEqual(read(cnn, 'state.baselineTrain.loss'), JSON.parse(untrained).baselineTrain.loss,
+  'cnn: training updates the fully connected model alongside the CNN');
+cnn.element('#undoBtn').listeners.click();
+assert.strictEqual(read(cnn, 'JSON.stringify(state)'), untrained, 'cnn: undo restores both models and their metrics');
+read(cnn, 'setView("features")');
+const samplePicker = cnn.element('#samplePicker');
+const firstSample = cnn.element('#inspectReadout').textContent;
+samplePicker.value = "2";
+samplePicker.listeners.change();
+assert.notStrictEqual(cnn.element('#inspectReadout').textContent, firstSample, 'cnn: the feature view follows the selected test sample');
+assert.strictEqual(read(cnn, 'JSON.stringify(state)'), untrained, 'cnn: inspecting examples leaves both models untouched');
+read(cnn, 'state.work = levels[0].maxRounds * epochsPerStep');
+const noBudget = read(cnn, 'JSON.stringify(state)');
+cnn.element('#stepBtn').listeners.click();
+assert.strictEqual(read(cnn, 'JSON.stringify(state)'), noBudget, 'cnn: an exhausted budget leaves both models untouched');
+assert(cnn.element('#toast').textContent.includes('计算预算不足'), 'cnn: budget rejection is explained');
+read(cnn, 'controller.autoTrainer.start()');
+assert.strictEqual(read(cnn, 'controller.isAutoRunning()'), false, 'cnn: auto training stops at the budget');
+
+const rnn = createGame(loadManifest().find((definition) => definition.id === 'rnn'));
+read(rnn, 'setView("gradients")');
+const initialMemory = read(rnn, 'JSON.stringify(state)');
+const firstGradient = rnn.element('#inspectReadout').textContent;
+rnn.element('#stepPicker').value = "4";
+rnn.element('#stepPicker').listeners.change();
+assert.notStrictEqual(rnn.element('#inspectReadout').textContent, firstGradient, 'rnn: selecting a step changes the gradient readout');
+const firstSequence = rnn.element('#predictionLine').textContent;
+rnn.element('#samplePicker').value = "1";
+rnn.element('#samplePicker').listeners.change();
+assert.notStrictEqual(rnn.element('#predictionLine').textContent, firstSequence, 'rnn: selecting a sample updates the prediction');
+assert.strictEqual(read(rnn, 'JSON.stringify(state)'), initialMemory, 'rnn: inspecting sequences leaves training intact');
+read(rnn, 'state.work = workLimit()');
+const exhaustedRnn = read(rnn, 'JSON.stringify(state)');
+read(rnn, 'controller.autoTrainer.start()');
+assert.strictEqual(read(rnn, 'JSON.stringify(state)'), exhaustedRnn, 'rnn: no weights change after the budget is exhausted');
+assert.strictEqual(read(rnn, 'controller.isAutoRunning()'), false, 'rnn: automatic training stops at the budget');
+
 for (const row of report) console.log(`${row.lab} L${row.level}: ${row.wins ?? 'manual'}/${row.trials ?? 'witness'}; maximum settings ${row.maxClears ?? 'n/a'}`);
 if (process.argv.includes('--report')) {
   fs.mkdirSync('docs/reports', { recursive: true });
-  fs.writeFileSync('docs/reports/playability-report.json', JSON.stringify({ methodology: 'Deterministic on-grid parameter sampling, plus witnessed solutions for all 26 levels. Not human playtest statistics.', results: report }, null, 2) + '\n');
+  fs.writeFileSync('docs/reports/playability-report.json', JSON.stringify({ methodology: `Deterministic on-grid parameter sampling, plus witnessed solutions for all ${report.length} levels. Not human playtest statistics.`, results: report }, null, 2) + '\n');
 }
-console.log('26 levels reachable; retry, undo, budgets and parameter-space checks passed.');
+console.log(`${report.length} levels reachable; retry, undo, budgets and parameter-space checks passed.`);
 // Geometry-only checks for the two split canvases. No image rendering.
 for (const id of ['nn', 'forest']) {
   const game = createGame(loadManifest().find((d) => d.id === id));

@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>AI Training Arcade</title>
     <link rel="icon" href="data:," />
-    <link rel="stylesheet" href="./styles.css?v=20260922-1" />
-    <link rel="stylesheet" href="./styles/home.css?v=20260922-1" />
+    <link rel="stylesheet" href="./styles.css?v=20261202-4" />
+    <link rel="stylesheet" href="./styles/home.css?v=20261202-4" />
   </head>
   <body class="home-page portal-page" data-lab="home">
     <a class="portal-skip" href="#worlds">选择板块</a>
@@ -25,7 +25,7 @@
         </div>
       </header>
       <section id="worlds" aria-labelledby="worlds-title">
-        <div class="portal-section-heading"><h2 id="worlds-title">选择你的探索方向</h2><span>01 OPEN / 02 BUILDING</span></div>
+        <div class="portal-section-heading"><h2 id="worlds-title">选择你的探索方向</h2><span>02 OPEN / 01 BUILDING</span></div>
         <div class="world-grid">
           <a class="world-card world-open" href="./machine-learning.html" aria-labelledby="ml-title ml-action">
             <div class="world-meta"><span>WORLD 01</span><span class="world-status status-open">已开放</span></div>
@@ -41,12 +41,11 @@
             <div class="world-copy"><p class="world-english">MACHINE LEARNING</p><h3 id="ml-title">机器学习</h3><p>从一条直线到一片森林。找出数据中的规律，训练你的第一个模型。</p></div>
             <div class="world-entry"><span>8 个训练场 · 26 个关卡</span><strong id="ml-action"><span>进入板块</span><span aria-hidden="true">↗</span></strong></div>
           </a>
-          <article class="world-card world-building world-deep" aria-labelledby="dl-title">
-            <div class="world-meta"><span>WORLD 02</span><span class="world-status">施工中</span></div>
-            <div class="world-copy"><div class="world-mini-art" aria-hidden="true">◻ ─ ◇ ─ ◻</div><p class="world-english">DEEP LEARNING</p><h3 id="dl-title">深度学习</h3><p>让层与层连接，让特征逐渐浮现。探索神经网络如何理解复杂世界。</p></div>
-            <div class="world-planned"><span>规划方向</span><span>CNN / Attention / Transformer</span></div>
-            <p class="world-unavailable">正在建造，暂未开放</p>
-          </article>
+          <a class="world-card world-open world-deep" href="./deep-learning.html" aria-labelledby="dl-title dl-action">
+            <div class="world-meta"><span>WORLD 02</span><span class="world-status status-open">已开放</span></div>
+            <div class="world-copy"><div class="world-mini-art" aria-hidden="true">▦ → ▩ → ▪</div><p class="world-english">DEEP LEARNING</p><h3 id="dl-title">深度学习</h3><p>训练网络从像素中提取特征，在序列中保留信息。</p></div>
+            <div class="world-entry"><span>5 个训练场 · 8 个关卡</span><strong id="dl-action"><span>进入板块</span><span aria-hidden="true">↗</span></strong></div>
+          </a>
           <article class="world-card world-building world-rl" aria-labelledby="rl-title">
             <div class="world-meta"><span>WORLD 03</span><span class="world-status">施工中</span></div>
             <div class="world-copy"><div class="world-mini-art" aria-hidden="true">⌖ · · → ⚑</div><p class="world-english">REINFORCEMENT LEARNING</p><h3 id="rl-title">强化学习</h3><p>每一步都是选择。在尝试与奖励之间，学会走出自己的路线。</p></div>
@@ -57,7 +56,7 @@
       </section>
       <footer class="portal-footer"><span>不必先懂所有原理，从一次尝试开始。</span><span>AI TRAINING ARCADE ✦</span></footer>
     </main>
-    <script src="./core/lab-manifest.js?v=20260922-1"></script>
-    <script src="./core/bootstrap.js?v=20260922-1"></script>
+    <script src="./core/lab-manifest.js?v=20261202-4"></script>
+    <script src="./core/bootstrap.js?v=20261202-4"></script>
   </body>
 </html>

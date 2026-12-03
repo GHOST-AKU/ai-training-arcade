@@ -8,6 +8,8 @@ vm.runInContext(fs.readFileSync('core/i18n.js', 'utf8'), context);
 const { english, t } = context.window.LabI18n;
 assert.strictEqual(t('下一关'), '下一关', 'Chinese is the default');
 assert.strictEqual(english('下一关'), 'Next level');
+assert.strictEqual(english('样本 3 · 真实类别 竖线 · CNN 预测 竖线 · MLP 预测 横线'),
+  'Sample 3 · Actual class Vertical · CNN predicts Vertical · MLP predicts Horizontal');
 assert.strictEqual(english('计算预算 9/12 · 下一步 3'), 'Work 9/12 · next step 3');
 assert.strictEqual(english('预算耗尽：正则过强，权重被压得过平。调整参数后重置再试。'), 'Round limit reached: Regularization is too strong. Adjust settings and retry.');
 const texts = new Set();

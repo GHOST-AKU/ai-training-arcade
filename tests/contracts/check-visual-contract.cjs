@@ -11,11 +11,17 @@ vm.runInContext(fs.readFileSync("core/lab-manifest.js", "utf8"), manifestContext
 
 const manifest = manifestContext.LabManifest;
 assert(Array.isArray(manifest), "manifest: LabManifest must be an array");
-assert.strictEqual(manifest.length, 9, "manifest: expected home plus eight labs");
 assert.strictEqual(new Set(manifest.map((lab) => lab.id)).size, manifest.length, "manifest: ids must be unique");
 assert.strictEqual(new Set(manifest.map((lab) => lab.href)).size, manifest.length, "manifest: hrefs must be unique");
 
-const labs = manifest.filter((lab) => lab.id !== "home");
+const labs = manifest.filter((lab) => lab.model);
+assert.strictEqual(labs.length, 13, "manifest: both attention labs are registered");
+assert.strictEqual(labs.find((lab) => lab.id === "cnn")?.world, "deep-learning", "cnn: must belong to Deep Learning");
+assert.strictEqual(labs.find((lab) => lab.id === "rnn")?.world, "deep-learning", "rnn: must belong to Deep Learning");
+assert.strictEqual(labs.find((lab) => lab.id === "lstm")?.world, "deep-learning", "lstm: must belong to Deep Learning");
+assert.strictEqual(labs.find((lab) => lab.id === "attention")?.world, "deep-learning", "attention: must belong to Deep Learning");
+assert.strictEqual(labs.find((lab) => lab.id === "transformer")?.world, "deep-learning", "transformer: must belong to Deep Learning");
+assert(labs.find((lab) => lab.id === "transformer").smoke, "transformer: the trainable lab needs a known solution");
 const bootstrap = fs.readFileSync("core/bootstrap.js", "utf8");
 const assetVersionMatch = bootstrap.match(/const ASSET_VERSION = "([A-Za-z0-9._-]+)";/);
 assert(assetVersionMatch, "bootstrap: missing a shared static asset version");
@@ -34,15 +40,23 @@ assert(index.includes(`href="./styles.css?v=${assetVersion}"`), "index: styleshe
 const machineLearning = fs.readFileSync("machine-learning.html", "utf8");
 assert(index.includes('href="./machine-learning.html"'), "index: machine learning section must be reachable");
 assert.deepStrictEqual(scriptsIn(machineLearning), sharedScripts, "machine-learning: use shared bootstrap");
+const deepLearningRoute = manifest.find((route) => route.id === "deep-learning");
+assert(deepLearningRoute && !deepLearningRoute.model, "deep-learning: must load as a world page");
+assert(index.includes(`href="${deepLearningRoute.href}"`), "index: deep learning section must be reachable");
+const deepLearning = fs.readFileSync(deepLearningRoute.href, "utf8");
+assert(deepLearning.includes('data-lab="deep-learning"'), "deep-learning: body route id missing");
+assert.deepStrictEqual(scriptsIn(deepLearning), sharedScripts, "deep-learning: use shared bootstrap");
 labs.forEach((definition) => {
-  const occurrences = machineLearning.split(`href="${definition.href}"`).length - 1;
-  assert.strictEqual(occurrences, 1, `machine-learning: ${definition.id} must appear exactly once in the game list`);
+  const world = definition.world === "deep-learning" ? deepLearning : machineLearning;
+  const occurrences = world.split(`href="${definition.href}"`).length - 1;
+  assert.strictEqual(occurrences, 1, `${definition.id}: must appear exactly once in its world's game list`);
 });
 
 labs.forEach((definition) => {
   assert(definition.model === `./models/${definition.id}-model.js`, `${definition.id}: model path must follow convention`);
   assert(definition.lab === `./labs/${definition.id}.js`, `${definition.id}: lab path must follow convention`);
-  assert(definition.smoke && definition.smoke.step && definition.smoke.next, `${definition.id}: smoke contract missing`);
+  if (definition.smoke) assert(definition.smoke.step && definition.smoke.next, `${definition.id}: smoke contract missing`);
+  if (definition.renderer) assert(fs.existsSync(definition.renderer), `${definition.id}: renderer missing`);
   assert(fs.existsSync(definition.model), `${definition.id}: model file missing`);
   assert(fs.existsSync(definition.lab), `${definition.id}: lab file missing`);
 
@@ -52,10 +66,12 @@ labs.forEach((definition) => {
   assert(html.includes('class="panel-block shape-card"'), `${definition.id}: missing shape readout`);
   assert(html.includes('class="shape-readout"'), `${definition.id}: missing shape readout body`);
   assert(html.includes("data-shape-context"), `${definition.id}: shape readout must explain the active view`);
-  assert(html.includes("data-training-log"), `${definition.id}: missing shared training-log mount`);
-  assert(html.includes("data-empty-message"), `${definition.id}: shared log needs its lab-specific empty message`);
+  if (definition.smoke) {
+    assert(html.includes("data-training-log"), `${definition.id}: missing shared training-log mount`);
+    assert(html.includes("data-empty-message"), `${definition.id}: shared log needs its lab-specific empty message`);
+    assert(html.includes('id="levelPicker"') && /id="levelPicker"[^>]+aria-label=/.test(html), `${definition.id}: level picker needs aria-label`);
+  }
   assert(!html.includes('id="roundLog"') && !html.includes('id="logOverlay"'), `${definition.id}: duplicated log DOM must not live in page HTML`);
-  assert(html.includes('id="levelPicker"') && /id="levelPicker"[^>]+aria-label=/.test(html), `${definition.id}: level picker needs aria-label`);
   assert(html.includes('id="viewPicker"') && /id="viewPicker"[^>]+aria-label=/.test(html), `${definition.id}: view picker needs aria-label`);
   const canvas = html.match(/<canvas[^>]*id="chart"[^>]*>([\s\S]*?)<\/canvas>/);
   assert(canvas && canvas[1].trim().length > 20, `${definition.id}: canvas needs useful fallback text`);
@@ -66,7 +82,8 @@ labs.forEach((definition) => {
   assert(source.includes("createLabController"), `${definition.id}: must mount through the shared controller`);
   assert(source.includes("const $ = runtime.query"), `${definition.id}: DOM access must use the shared query entrypoint`);
   assert(!source.includes("document.querySelector"), `${definition.id}: direct DOM queries would fork the shared access pattern`);
-  assert(source.includes("runtime.drawAxes"), `${definition.id}: axes must use the shared renderer`);
+  const gridRenderer = ["cnn", "attention"].includes(definition.id) ? "runtime.drawGrid" : "runtime.drawAxes";
+  assert(source.includes(gridRenderer), `${definition.id}: chart geometry must use the shared renderer`);
   if (["gbm", "svm", "kmeans", "linear", "logistic", "nn", "forest"].includes(definition.id)) {
     assert(source.includes("runtime.drawSeries"), `${definition.id}: chart series must use the shared renderer`);
   }

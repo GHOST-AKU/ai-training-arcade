@@ -15,7 +15,7 @@ npm run serve
 | `npm run check` | JavaScript / CommonJS 语法 |
 | `npm run visual:check` | 静态结构和代码约定；不是视觉验收 |
 | `npm run difficulty` | 难度、默认配置和已知解 |
-| `npm run playability` | 26 关可达性、预算和固定参数采样 |
+| `npm run playability` | 34 关可达性、预算和固定参数采样 |
 | `npm run i18n:check` | 中英文覆盖和语言函数 |
 | `npm run smoke` | 纯模型与模拟页面流程 |
 | `npm test` | 以上常规检查的组合 |

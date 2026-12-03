@@ -47,9 +47,15 @@ The player is not just observing the algorithm from the outside.
 | 🧠 **Neural Network** | Experiment with hidden layers, weights, and backpropagation |
 | 🌲🌲🌲 **Random Forest** | Explore ensemble learning, randomness, and voting |
 
-More machines are under construction.
+### Deep Learning
 
-🚧 **Deep Learning — under construction**
+| Training Ground | What you play with |
+| --- | --- |
+| 🖼️ **CNN Pixel Recognition** | Train convolution filters on 8×8 shapes and compare the CNN and an MLP on held-out positions |
+| **RNN Sequence Memory** | Recall the opening symbol after a sequence of distractions and inspect hidden states and gradients over time |
+| **LSTM Gated Memory** | Retain and update a signal in longer sequences while inspecting the gates and cell state |
+| **Self-Attention** | Inspect Q, K, V, scaled scores, temperature and masking through an interactive matrix and weighted paths |
+| **Transformer** | Train a two-head decoder to retrieve a value and inspect its embeddings, attention heads, FFN and predictions |
 
 🚧 **Reinforcement Learning — under construction**
 
@@ -57,18 +63,13 @@ More machines are under construction.
 
 ## 🚧 What's Next?
 
-AI Training Arcade currently focuses on classical machine learning, but the arcade is expanding.
-
 ### Deep Learning
 
 Planned training grounds include:
 
-- 🖼️ CNN Pixel Recognition
 - ⚙️ Optimizer Lab
 - 🎲 Dropout & Generalization Challenge
 - 🪞 Autoencoder Lab
-- 👁️ Attention Playground
-- 🤖 Transformer Training Ground
 
 ### Reinforcement Learning
 

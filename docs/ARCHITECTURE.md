@@ -6,7 +6,8 @@ AI Training Arcade 是无需打包的静态站点，使用 HTML、CSS、普通 J
 ai-training-arcade/             # 本地目录沿用 gbm-gradient-game
 ├── index.html                  # 学习方向首页
 ├── machine-learning.html       # 机器学习板块与八个训练场入口
-├── <id>.html                   # 八个训练场的稳定入口
+├── deep-learning.html          # 深度学习板块与五个训练场入口
+├── <id>.html                   # 十三个训练场的稳定入口
 ├── styles.css                  # 全站样式与视觉变量
 ├── styles/home.css             # 新首页独立样式
 ├── assets/                     # 随站点分发的字体等静态资源及许可证
@@ -38,11 +39,12 @@ ai-training-arcade/             # 本地目录沿用 gbm-gradient-game
 
 ## 依赖和职责
 
-首页按机器学习、深度学习、强化学习划分方向；后两者尚未开放，使用不可点击的施工中说明。机器学习板块页复用 home 的共享加载流程（不加载算法），实际训练场仍由 manifest 管理。新增可玩的方向时，再添加其板块页和训练场清单。
+首页提供机器学习和深度学习入口，强化学习显示施工中。两个板块页通过共享加载流程加载导航、主题与语言。深度学习训练场在 manifest 中关联所属板块，直接打开训练场时也可通过导航返回板块。
 
 - `core/lab-manifest.js`：训练场 ID、页面、算法、交互脚本、导航和 smoke 参数的集中清单。部分专项 QA 仍有自己的覆盖列表，新增训练场时要检查。
 - `core/bootstrap.js`：按照清单加载模型、共享运行时和训练场脚本，并处理资源版本参数。
 - `core/lab-runtime.js`：共享控制器、历史、自动训练、日志、Canvas、主题和通用界面行为。
+- `core/signal-views.js`：Self-Attention 和 Transformer 共用的 token 控件和可键盘操作的矩阵。
 - `core/i18n.js`、`core/translations.js`：语言处理与翻译文本。
 - `models/model-core.js`：共享数学工具；`models/<id>-model.js`：算法计算。算法层不引用页面层。
 - `labs/<id>.js`：组合模型与共享运行时，定义关卡、计算预算、反馈和观察视图。

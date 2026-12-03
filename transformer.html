@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Transformer · AI Arcade</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="./styles.css?v=20261202-4" />
+    <link rel="stylesheet" href="./styles/signal.css?v=20261202-4" />
+  </head>
+  <body class="signal-lab" data-lab="transformer">
+    <nav class="lab-switch" aria-label="切换训练场"></nav>
+    <main class="signal-shell">
+      <header class="signal-header">
+        <h1>Transformer</h1>
+        <p>训练一个小模型，预测下一个值。</p>
+      </header>
+      <div class="signal-workspace">
+        <div class="signal-layout transformer-layout">
+          <section class="signal-stage" aria-label="Transformer 计算过程">
+            <div id="viewPicker" class="signal-pipeline" role="group" aria-label="选择观察方式">
+              <button data-view="embedding" type="button" aria-pressed="false">输入嵌入</button>
+              <button data-view="attention" type="button" class="active" aria-pressed="true">双头注意力</button>
+              <button data-view="residual" type="button" aria-pressed="false">残差 + FFN</button>
+              <button data-view="prediction" type="button" aria-pressed="false">预测</button>
+            </div>
+            <div class="signal-example-row">
+              <div class="signal-token-sequence">
+                <div id="tokenStrip" class="signal-tokens" role="group" aria-label="选择查询 token"></div>
+                <span class="prediction-arrow" aria-hidden="true">→</span>
+                <output id="predictedToken" class="signal-token predicted-token" aria-label="预测值">—</output>
+              </div>
+              <select id="samplePicker" aria-label="选择测试样本"></select>
+            </div>
+            <div class="transformer-plots">
+              <div id="headStage" class="transformer-heads">
+                <section><h2>注意力头 1</h2><div id="headOne" class="signal-matrix-mount"></div></section>
+                <section><h2>注意力头 2</h2><div id="headTwo" class="signal-matrix-mount"></div></section>
+              </div>
+              <section id="vectorStage" class="signal-components" hidden>
+                <h2 id="componentHeading"></h2>
+                <div id="componentVectors"></div>
+              </section>
+              <section class="signal-probabilities">
+                <h2>下一个值</h2>
+                <div class="probability-chart">
+                  <canvas id="chart" width="380" height="260" aria-describedby="predictionStatus probabilityReadout">柱形表示模型给三个候选值分配的概率，总和为一。</canvas>
+                </div>
+                <div id="predictionStatus" class="prediction-status"></div>
+                <p id="probabilityReadout" class="signal-sr-only"></p>
+              </section>
+            </div>
+            <p id="transformerSelection" class="signal-selection" role="status"></p>
+          </section>
+          <aside class="signal-rail transformer-training" aria-label="训练控制">
+            <h2>训练</h2>
+            <div id="levelPicker" class="choice-grid signal-levels" aria-label="选择关卡"></div>
+            <div class="train-score">
+              <span>测试正确率</span>
+              <strong id="scoreValue" class="signal-number">—</strong>
+              <div class="signal-score-meta"><span id="targetLabel"></span><span id="roundValue"></span></div>
+              <div class="progress-track" aria-hidden="true"><div id="progressFill"></div></div>
+            </div>
+            <div class="signal-train-controls">
+              <label class="signal-rate" for="learningRate"><span>学习率</span><strong id="rateLabel">1.00</strong></label>
+              <input id="learningRate" type="range" min="0.05" max="2" value="1" step="0.05" />
+              <p id="workLabel" class="work-budget"></p>
+              <button type="button" id="stepBtn">训练一批</button>
+              <button type="button" id="autoBtn">自动训练</button>
+              <div class="signal-train-secondary">
+                <button type="button" id="undoBtn" disabled>撤回一批</button>
+                <button type="button" id="resetBtn" title="清空训练，保留当前参数">重试</button>
+              </div>
+              <button type="button" id="nextLevelBtn" hidden>下一关</button>
+            </div>
+            <p id="outcomeLabel" class="signal-sr-only"></p>
+            <p id="toast" class="signal-feedback" role="status"></p>
+          </aside>
+        </div>
+        <footer class="signal-footer">
+          <details class="panel-block shape-card" aria-label="Transformer 计算细节">
+            <summary>计算细节</summary>
+            <p id="missionText"></p>
+            <dl class="shape-readout">
+              <div><dt>长什么样</dt><dd>一个解码器块包含双头因果注意力、残差连接、层归一化和前馈网络。</dd></div>
+              <div><dt>本轮看点</dt><dd>点击查询 token，观察哪一个注意力头先把权重移向同名的键。</dd></div>
+              <div><dt>失控信号</dt><dd>如果正确率停在随机猜测附近，降低学习率后再训练。</dd></div>
+              <div><dt>当前视图</dt><dd data-shape-context></dd></div>
+            </dl>
+          </details>
+          <details class="signal-log">
+            <summary>训练日志</summary>
+            <div data-training-log data-empty-message="训练后可以查看每批的损失和测试正确率。"></div>
+          </details>
+        </footer>
+      </div>
+    </main>
+    <script src="./core/lab-manifest.js?v=20261202-4"></script>
+    <script src="./core/bootstrap.js?v=20261202-4"></script>
+  </body>
+</html>

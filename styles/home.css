@@ -19,11 +19,11 @@
 .world-grid { display: grid; grid-template-columns: 1.35fr 1fr 1fr; gap: 22px; align-items: stretch; }
 .world-card { --world-color: var(--accent); min-width: 0; display: flex; flex-direction: column; padding: 24px; border: 2px solid var(--border); border-top: 5px solid var(--world-color); background: var(--surface); }
 .world-open { color: var(--ink); text-decoration: none; box-shadow: 6px 6px 0 var(--pixel-shadow); transition: transform .12s ease, box-shadow .12s ease; }
-.world-open:hover { border-color: var(--accent); transform: translateY(-4px); box-shadow: 6px 10px 0 var(--pixel-shadow); }
+.world-open:hover { border-color: var(--world-color); transform: translateY(-4px); box-shadow: 6px 10px 0 var(--pixel-shadow); }
 .world-open:active { transform: translateY(0); box-shadow: 2px 2px 0 var(--pixel-shadow); }
 .world-meta { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; font-size: 11px; letter-spacing: 1px; color: var(--faint); margin-bottom: 28px; }
 .world-status { border: 1px solid var(--world-color); color: var(--world-color); padding: 3px 8px; letter-spacing: 0; }
-.status-open { background: var(--accent); color: var(--bg); }
+.status-open { background: var(--world-color); color: var(--bg); }
 .world-art { margin: 0 0 30px; }
 .world-art svg { display: block; width: 100%; }
 .world-art > span { display: block; margin-top: 10px; font-size: 10px; letter-spacing: 1px; color: var(--faint); }
@@ -37,7 +37,7 @@
 .world-copy > p:last-child { color: var(--muted); font-size: 14px; line-height: 1.85; margin-bottom: 26px; }
 .world-entry { border-top: 1px solid var(--border); padding-top: 20px; display: flex; flex-direction: column; gap: 14px; }
 .world-entry > span { color: var(--muted); font-size: 12px; }
-.world-entry strong { display: flex; justify-content: space-between; align-items: center; background: var(--accent); color: var(--bg); padding: 12px 14px; font-weight: 400; font-size: 17px; }
+.world-entry strong { display: flex; justify-content: space-between; align-items: center; background: var(--world-color); color: var(--bg); padding: 12px 14px; font-weight: 400; font-size: 17px; }
 .world-entry strong > span:last-child { font-size: 25px; line-height: 1; }
 .world-deep { --world-color: var(--violet); }
 .world-rl { --world-color: var(--accent-2); }
@@ -49,10 +49,10 @@
 .portal-footer > span:last-child { letter-spacing: 1px; }
 @media (max-width: 1000px) {
   .world-grid { grid-template-columns: 1fr 1fr; }
-  .world-open { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; column-gap: 32px; }
-  .world-open .world-meta { grid-column: 1 / -1; }
+  .world-open:first-child { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; column-gap: 32px; }
+  .world-open:first-child .world-meta { grid-column: 1 / -1; }
   .world-art { grid-column: 1; grid-row: 2 / 4; align-self: center; }
-  .world-open .world-copy,.world-open .world-entry { grid-column: 2; }
+  .world-open:first-child .world-copy,.world-open:first-child .world-entry { grid-column: 2; }
 }
 @media (max-width: 640px) {
   .portal-shell { padding: 36px 18px 24px; }
@@ -63,7 +63,7 @@
   .portal-description { font-size: 15px; }
   .portal-section-heading { align-items: start; flex-direction: column; gap: 8px; }
   .world-grid { grid-template-columns: 1fr; gap: 20px; }
-  .world-open { grid-column: auto; display: flex; }
+  .world-open:first-child { grid-column: auto; display: flex; }
   .world-card { padding: 22px; }
   .world-art { width: 100%; margin-bottom: 24px; }
   .world-mini-art { margin: 0 0 22px; }

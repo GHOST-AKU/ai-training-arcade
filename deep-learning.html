@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>深度学习 · AI Training Arcade</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="./styles.css?v=20261202-4" />
+  </head>
+  <body class="home-page" data-lab="deep-learning">
+    <nav class="lab-switch" aria-label="切换训练场"></nav>
+    <main class="home-shell">
+      <p><a href="./index.html">← 返回全部板块</a></p>
+      <section class="home-hero" aria-label="深度学习训练场">
+        <div class="home-mascot" aria-hidden="true">▦</div>
+        <h1>深度学习</h1>
+        <p>训练网络从像素中提取特征，在序列中保留信息。</p>
+      </section>
+      <nav class="lab-grid" aria-label="选择训练场">
+        <a href="./cnn.html" data-icon="▩">
+          <span>Convolution Lab</span>
+          <strong>CNN 像素识别</strong>
+          <small>训练一个卷积分类器，测试它能否识别移到新位置的图案。</small>
+        </a>
+        <a href="./rnn.html" data-icon="↻">
+          <span>Recurrent Neural Network</span>
+          <strong>RNN 序列记忆</strong>
+          <small>训练循环神经网络记住开头的信号，观察隐藏状态和梯度如何沿时间传播。</small>
+        </a>
+        <a href="./lstm.html" data-icon="⊙">
+          <span>Long Short-Term Memory</span>
+          <strong>LSTM 门控记忆</strong>
+          <small>训练长短期记忆网络，观察三个门如何保留、写入和读出信息。</small>
+        </a>
+        <a href="./attention.html" data-icon="▦">
+          <span>Scaled Dot-Product Attention</span>
+          <strong>Self-Attention</strong>
+          <small>点选 token，沿着矩阵和连线追踪 Q、K、V 与遮罩。</small>
+        </a>
+        <a href="./transformer.html" data-icon="⇥">
+          <span>Decoder</span>
+          <strong>Transformer</strong>
+          <small>训练双头解码器查值，展开注意力、FFN 和下一项预测。</small>
+        </a>
+      </nav>
+    </main>
+    <script src="./core/lab-manifest.js?v=20261202-4"></script>
+    <script src="./core/bootstrap.js?v=20261202-4"></script>
+  </body>
+</html>

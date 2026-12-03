@@ -53,14 +53,29 @@
   function renderNavigation(container = query(".lab-switch"), activeId = inferLabId()) {
     if (!container) return;
     const home = makeElement("a", { href: "./index.html", className: "brand-lockup", textContent: "👾 AI ARCADE" });
-    const section = makeElement("a", { href: "./machine-learning.html", className: "section-link", textContent: "机器学习" });
+    const active = LABS.find((lab) => lab.id === activeId);
+    const worldId = active?.world;
+    const world = LABS.find((lab) => lab.id === worldId);
+    const section = makeElement("a", {
+      href: world?.href || "./machine-learning.html",
+      className: "section-link",
+      textContent: world?.label || "机器学习",
+    });
     const select = makeElement("select", { className: "lab-select", attributes: { "aria-label": "切换训练场" } });
     LABS.forEach((lab) => {
       const option = makeElement("option", { value: lab.href, textContent: lab.label, selected: lab.id === activeId });
       select.append?.(option);
     });
     select.addEventListener("change", () => { global.location.href = select.value; });
-    replaceChildren(container, [home, section, select].filter(Boolean));
+    const siblings = active?.renderer ? LABS.filter((lab) => lab.renderer === active.renderer) : [];
+    if (siblings.length) home.textContent = "AI ARCADE";
+    const links = siblings.map((lab) => makeElement("a", {
+      href: lab.href,
+      textContent: lab.label,
+      className: "lab-direct",
+      attributes: lab.id === activeId ? { "aria-current": "page" } : {},
+    }));
+    replaceChildren(container, [home, section, ...(links.length ? links : [select])].filter(Boolean));
     if (container.dataset) container.dataset.labNav = activeId;
   }
 
