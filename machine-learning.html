@@ -5,29 +5,24 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>机器学习 · AI Training Arcade</title>
   <link rel="icon" href="./arcade/art/ml.png" />
-  <link rel="stylesheet" href="./styles.css?v=20261203-1" />
-  <link rel="stylesheet" href="./arcade/cabinet.css?v=20261203-1" />
+  <link rel="stylesheet" href="./styles.css?v=20261203-2" />
+  <link rel="stylesheet" href="./arcade/cabinet.css?v=20261203-2" />
 </head>
 <body class="home-page arcade-site" data-lab="home" data-section="machine-learning"><nav class="lab-switch" aria-label="切换训练场"></nav>
- <main class="library ml"><a class="back" href="./index.html">← 街机大厅</a>
- <header class="shelf-head"><div><small>COLLECTION 01 / MACHINE LEARNING</small><h1>机器学习</h1><p>从一条直线开始，用误差决定下一步。</p></div><img src="./arcade/art/ml.png" alt="" width="100" height="72" /></header>
- <div class="cart-grid"><a class="cartridge" href="./linear.html"><span class="cart-number">ML·01</span>
- <div><small>LINE FIT</small><h2>线性回归</h2><p>调整步幅，让直线穿过点云中心。</p></div><b aria-hidden="true">↗</b></a>
-<a class="cartridge" href="./logistic.html"><span class="cart-number">ML·02</span>
- <div><small>SIGMOID GATE</small><h2>逻辑回归</h2><p>移动概率边界，分开两类样本。</p></div><b aria-hidden="true">↗</b></a>
-<a class="cartridge" href="./kmeans.html"><span class="cart-number">ML·03</span>
- <div><small>CLUSTER SHIFT</small><h2>K-Means 聚类</h2><p>移动质心，让样本找到自己的组。</p></div><b aria-hidden="true">↗</b></a>
-<a class="cartridge" href="./tree.html"><span class="cart-number">ML·04</span>
- <div><small>SPLIT DECISION</small><h2>决策树</h2><p>选轴、下刀，让每块区域里的样本更纯。</p></div><b aria-hidden="true">↗</b></a>
-<a class="cartridge" href="./svm.html"><span class="cart-number">ML·05</span>
- <div><small>MARGIN RUN</small><h2>支持向量机</h2><p>在两类样本之间撑开间隔。</p></div><b aria-hidden="true">↗</b></a>
-<a class="cartridge" href="./forest.html"><span class="cart-number">ML·06</span>
- <div><small>FOREST VOTE</small><h2>随机森林</h2><p>用多棵树的投票抵抗噪声。</p></div><b aria-hidden="true">↗</b></a>
-<a class="cartridge" href="./gbm.html"><span class="cart-number">ML·07</span>
- <div><small>RESIDUAL RUSH</small><h2>梯度提升</h2><p>让下一棵树专门修补上一轮的误差。</p></div><b aria-hidden="true">↗</b></a>
-<a class="cartridge" href="./nn.html"><span class="cart-number">ML·08</span>
- <div><small>NEURAL CIRCUIT</small><h2>神经网络</h2><p>训练隐藏层，弯折决策边界。</p></div><b aria-hidden="true">↗</b></a>
-</div></main><script src="./core/lab-manifest.js?v=20261203-1"></script>
-<script src="./core/bootstrap.js?v=20261203-1"></script>
+ <main class="selector-shell">
+ <section class="floor-room" aria-label="街机选台">
+  <div class="glass"><canvas id="hall" width="768" height="290" aria-hidden="true"></canvas></div>
+  <div class="control-deck">
+   <div class="direction-pad"><button id="previousCabinet" aria-label="上一台">◀</button><button id="nextCabinet" aria-label="下一台">▶</button></div>
+   <div class="cartridge-label" aria-live="polite"><small id="bayNumber"></small><h1 id="cabinetTitle"></h1><p id="cabinetGoal"></p></div>
+   <a id="startCabinet" href="./attention.html" aria-label="启动机台"><i></i><span>START</span></a>
+  </div>
+  <div class="bank-switch"><a href="./index.html">全厅</a><a href="./machine-learning.html">机器学习</a><a href="./deep-learning.html">深度学习</a><small>← → &nbsp; / &nbsp; ENTER</small></div>
+ </section>  <section class="classroom" id="classroom" hidden><div><small>CLASSROOM EDITION</small><h2>把街机厅带进教室</h2>
+  <p>全套机台、模型和课堂活动单。解压后双击 index.html，断网也能玩。</p></div>
+  <a class="ghost-box pack-link" href="./downloads/ai-arcade-classroom.zip" download>下载课堂包 ↓</a>
+  <a class="ghost-box kit-guide" href="./classroom.txt" hidden>打开课堂活动单 ↗</a><a class="return-key" href="#machines">← 返回选台</a></section>
+<noscript><a href="./linear.html">线性回归</a><a href="./logistic.html">逻辑回归</a><a href="./kmeans.html">K-Means 聚类</a><a href="./tree.html">决策树</a><a href="./svm.html">支持向量机</a><a href="./forest.html">随机森林</a><a href="./gbm.html">梯度提升</a><a href="./nn.html">神经网络</a></noscript></main><script src="./core/lab-manifest.js?v=20261203-2"></script>
+<script src="./core/bootstrap.js?v=20261203-2"></script>
 </body>
 </html>

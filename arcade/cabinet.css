@@ -1371,3 +1371,67 @@ body.camera-on{position:fixed;inset:0;display:flex;flex-direction:column;min-hei
   .camera-world .controls-bank .dial button{min-width:32px;padding-inline:7px}
   .camera-world .turn-result{margin-top:7px}
 }
+
+/* The hall, game monitor and camera controls share one physical enclosure. */
+body.arcade-site.camera-on{
+  padding:clamp(4px,1.1vw,18px);
+  background:#17161d;
+  background-image:repeating-linear-gradient(105deg,#232127 0 1px,transparent 1px 5px);
+}
+.arcade-site.camera-on>.lab-switch{
+  position:relative;width:100%;min-height:44px;max-width:none;padding:7px clamp(12px,2.4vw,40px);
+  background:#37343b;border:2px solid #17151a;border-top-color:#797077;
+  box-shadow:inset 0 -3px #26252a;border-radius:12px 12px 0 0;
+}
+.arcade-site.camera-on>.lab-switch .brand-lockup{color:#f1e5d2;text-shadow:1px 2px #18171a;font-size:22px;font-style:italic;letter-spacing:.035em}
+.arcade-site.camera-on>.lab-switch .brand-lockup::before{background:#daf393}
+.arcade-site.camera-on>.lab-switch>a:not(.brand-lockup),.arcade-site.camera-on>.lab-switch .preferences button,.arcade-site.camera-on>.lab-switch select{
+  background:#26242c;color:#e4dccf;border:1px solid #514b54;border-bottom-color:#151318;border-radius:3px;padding:5px 9px;min-height:28px;font:12px var(--pixel)
+}
+.arcade-site.camera-on>.camera-frame{background:var(--bg);border:clamp(4px,.65vw,10px) solid #121117;border-top-width:7px;box-shadow:inset 0 0 0 1px #544958}
+.arcade-site.camera-on>.camera-dock{border:2px solid #19171d;border-top:2px solid #70646b;background:#37343b;color:#ded8c9;border-radius:0 0 12px 12px;padding:5px 14px}
+.camera-dock .camera-hint{color:#d0c4c7}
+.arcade-site.camera-on>.camera-dock button{background:#24222a;color:#e5dfd0;border:1px solid #68616a;border-bottom:3px solid #15151b;border-radius:3px}
+.selector-shell{width:min(100%,1460px);margin:auto}
+.floor-room{width:100%;margin:auto;background:#24212b}
+.glass{position:relative;background:#15131b;overflow:hidden;border-bottom:5px solid #17151b}
+.glass::after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 0 2px #211e2c88,inset 0 0 35px #16122150}
+#hall{display:block;width:100%;height:clamp(190px,53dvh,490px);image-rendering:pixelated;cursor:pointer}
+.control-deck{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:clamp(12px,4vw,64px);padding:clamp(14px,2.8vh,35px) clamp(18px,5vw,88px);background:#c7baa5;color:#28222a;border-top:4px solid #e6d9bb;border-bottom:7px solid #85786c;box-shadow:inset 0 -2px #655861}
+.control-deck::before,.control-deck::after{content:"";position:absolute;top:6px;width:7px;height:7px;border-radius:50%;background:linear-gradient(138deg,#807676 41%,#342f35 42% 56%,#b2a79a 57%);box-shadow:0 1px 0 #eee1ce}
+.control-deck::before{left:7px}.control-deck::after{right:7px}
+.direction-pad{display:flex;gap:6px;background:#615761;border-radius:9px;padding:5px;border:2px solid #3d3741;box-shadow:1px 2px 0 #ebddc7}
+.direction-pad button{width:clamp(40px,5vw,76px);height:clamp(44px,5.4vw,70px);border-radius:5px;background:#37353e;color:#eee8d5;border:1px solid #17151a;border-top:3px solid #77717b;border-bottom:6px solid #201d24;font:23px var(--pixel)}
+.direction-pad button:active{transform:translateY(2px);border-bottom-width:2px}
+.cartridge-label{border-left:4px solid #6a516a;padding-left:clamp(10px,2vw,32px)}
+.cartridge-label small{font:bold 12px var(--mono);color:#534650}
+.arcade-site .cartridge-label h1{margin:2px 0;color:#241f27;font:normal clamp(25px,3.4vw,53px)/1.08 var(--pixel);text-shadow:none}
+.cartridge-label p{margin:5px 0 0;color:#453942;font:clamp(13px,1.2vw,17px)/1.45 var(--body)}
+#startCabinet{display:grid;place-items:center;gap:5px;color:#322735;font:bold 12px var(--mono);letter-spacing:.13em}
+#startCabinet i{display:block;width:clamp(48px,5vw,74px);aspect-ratio:1;border-radius:50%;background:#ef8f66;border:4px solid #352c35;box-shadow:inset 0 3px #ffca99,inset 0 -6px #ac574b,0 2px #f1e4ca}
+#startCabinet:active i{background:#df795b;box-shadow:inset 0 2px #633,0 2px #f1e4ca}
+.bank-switch{display:flex;align-items:center;justify-content:center;gap:4px;padding:9px 12px;background:#35303b}
+.bank-switch a,.return-key{font:14px var(--pixel);color:#ded6c9;padding:6px 13px;border:1px solid #605660;background:#25212b}
+.bank-switch a[aria-current=page]{color:#e6f59d;border-color:#c0cc85}
+.bank-switch small{margin-left:12px;color:#bfb5be;font:11px var(--mono)}
+.selector-shell .classroom{margin:auto;max-width:860px;padding:clamp(18px,4vw,60px);flex-wrap:wrap}
+@media(max-width:640px){
+  .arcade-site.camera-on>.lab-switch{padding:5px;gap:5px;min-height:38px}
+  .arcade-site.camera-on>.lab-switch .brand-lockup{font-size:15px;gap:4px}
+  .arcade-site.camera-on>.lab-switch a[href$="#machines"]{display:none}
+  .arcade-site.camera-on>.camera-dock{padding:3px 4px}
+  #hall{height:clamp(150px,42dvh,340px)}
+  .control-deck{grid-template-columns:1fr auto;gap:12px;padding:14px 19px}
+  .cartridge-label{grid-row:1;grid-column:1/-1}
+  .direction-pad{justify-self:start}.direction-pad button{width:48px;height:44px}
+  #startCabinet{display:flex;gap:8px;flex-direction:row-reverse}
+  .bank-switch small{display:none}
+}
+
+body:has(.selector-shell) .lab-switch a[href$="#machines"]{display:none}
+.camera-on .command #commitTurn,.camera-on .controls-card #stepBtn,.camera-on .signal-training #stepBtn{border-radius:5px;border-bottom:4px solid #77934f;box-shadow:0 1px 0 #10131a}
+@media (pointer:fine){
+.camera-on #commitTurn::after,.camera-on #stepBtn::after,.camera-on #rewindTurn::after,.camera-on #undoBtn::after{display:inline-block;margin-inline-start:8px;padding:2px 4px;border:1px solid currentColor;border-radius:3px;vertical-align:middle;font:10px var(--mono);opacity:.8}
+.camera-on #commitTurn::after,.camera-on #stepBtn::after{content:"SPACE"}
+.camera-on #rewindTurn::after,.camera-on #undoBtn::after{content:"Z"}
+}

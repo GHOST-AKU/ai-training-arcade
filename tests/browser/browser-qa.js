@@ -36,6 +36,10 @@ async (page) => {
   }
   await page.goto('http://127.0.0.1:4173/attention.html');
   await page.waitForFunction(() => !!window.ArcadeCamera);
+  await page.keyboard.press('Space');
+  if (await page.locator('#rewindTurn').isDisabled()) throw new Error('Cabinet action key did not submit');
+  await page.keyboard.press('z');
+  if (!(await page.locator('#rewindTurn').isDisabled())) throw new Error('Cabinet undo key did not rewind');
   const cameraScale = () => page.locator('.camera-world').evaluate((world) =>
     new DOMMatrix(getComputedStyle(world).transform).a);
   const initial = await cameraScale();

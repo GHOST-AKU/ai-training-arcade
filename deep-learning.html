@@ -5,23 +5,24 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>深度学习 · AI Training Arcade</title>
   <link rel="icon" href="./arcade/art/ml.png" />
-  <link rel="stylesheet" href="./styles.css?v=20261203-1" />
-  <link rel="stylesheet" href="./arcade/cabinet.css?v=20261203-1" />
+  <link rel="stylesheet" href="./styles.css?v=20261203-2" />
+  <link rel="stylesheet" href="./arcade/cabinet.css?v=20261203-2" />
 </head>
 <body class="home-page arcade-site" data-lab="deep-learning" data-section="deep-learning"><nav class="lab-switch" aria-label="切换训练场"></nav>
- <main class="library dl"><a class="back" href="./index.html">← 街机大厅</a>
- <header class="shelf-head"><div><small>COLLECTION 02 / DEEP LEARNING</small><h1>深度学习</h1><p>从像素到词元，把信号送到正确的位置。</p></div><img src="./arcade/art/dl.png" alt="" width="100" height="72" /></header>
- <div class="cart-grid"><a class="cartridge" href="./cnn.html"><span class="cart-number">DL·01</span>
- <div><small>PIXEL SCOPE</small><h2>卷积神经网络</h2><p>移动取景框，用同一枚卷积核搜寻笔画。</p></div><b aria-hidden="true">↗</b></a>
-<a class="cartridge" href="./rnn.html"><span class="cart-number">DL·02</span>
- <div><small>ECHO RUN</small><h2>循环神经网络</h2><p>调节反馈，让讯号穿过一串空拍。</p></div><b aria-hidden="true">↗</b></a>
-<a class="cartridge" href="./lstm.html"><span class="cart-number">DL·03</span>
- <div><small>GATE KEEPER</small><h2>长短期记忆</h2><p>逐拍开关记忆门，守住信号，放过干扰。</p></div><b aria-hidden="true">↗</b></a>
-<a class="cartridge" href="./attention.html"><span class="cart-number">DL·04</span>
- <div><small>SIGNAL MIXER</small><h2>Self-Attention</h2><p>调谐查询，把注意力权重送到目标键。</p></div><b aria-hidden="true">↗</b></a>
-<a class="cartridge" href="./transformer.html"><span class="cart-number">DL·05</span>
- <div><small>TOKEN RELAY</small><h2>Transformer</h2><p>交换上下文里的值，改写解码器的下一项预测。</p></div><b aria-hidden="true">↗</b></a>
-</div></main><script src="./core/lab-manifest.js?v=20261203-1"></script>
-<script src="./core/bootstrap.js?v=20261203-1"></script>
+ <main class="selector-shell">
+ <section class="floor-room" aria-label="街机选台">
+  <div class="glass"><canvas id="hall" width="768" height="290" aria-hidden="true"></canvas></div>
+  <div class="control-deck">
+   <div class="direction-pad"><button id="previousCabinet" aria-label="上一台">◀</button><button id="nextCabinet" aria-label="下一台">▶</button></div>
+   <div class="cartridge-label" aria-live="polite"><small id="bayNumber"></small><h1 id="cabinetTitle"></h1><p id="cabinetGoal"></p></div>
+   <a id="startCabinet" href="#machines" aria-label="启动机台"><i></i><span>START</span></a>
+  </div>
+  <div class="bank-switch"><a href="./index.html">全厅</a><a href="./machine-learning.html">机器学习</a><a href="./deep-learning.html">深度学习</a><small>← → &nbsp; / &nbsp; ENTER</small></div>
+ </section>  <section class="classroom" id="classroom" hidden><div><small>CLASSROOM EDITION</small><h2>把街机厅带进教室</h2>
+  <p>全套机台、模型和课堂活动单。解压后双击 index.html，断网也能玩。</p></div>
+  <a class="ghost-box pack-link" href="./downloads/ai-arcade-classroom.zip" download>下载课堂包 ↓</a>
+  <a class="ghost-box kit-guide" href="./classroom.txt" hidden>打开课堂活动单 ↗</a><a class="return-key" href="#machines">← 返回选台</a></section>
+<noscript><a href="./cnn.html">卷积神经网络</a><a href="./rnn.html">循环神经网络</a><a href="./lstm.html">长短期记忆</a><a href="./attention.html">Self-Attention</a><a href="./transformer.html">Transformer</a></noscript></main><script src="./core/lab-manifest.js?v=20261203-2"></script>
+<script src="./core/bootstrap.js?v=20261203-2"></script>
 </body>
 </html>

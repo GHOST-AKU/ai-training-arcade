@@ -94,39 +94,13 @@
   button(tools, "+", "放大视角", () => zoom(scale * 1.25));
   button(tools, "全景", "适配整个场景", reset);
   const small = global.matchMedia("(max-width: 760px)");
-  let pane = "stage",
-    page = 0;
-  const library = [...main.querySelectorAll(".cartridge")];
+  let pane = "stage";
   function scenes() {
     actions.replaceChildren();
-    if (main.classList.contains("lobby")) {
-      const section = location.hash.slice(1);
-      const selection = section === "machines",
-        kit = section === "classroom";
-      main.querySelector(".cover").hidden = selection || kit;
-      main.querySelector(".collection").hidden = kit || (!selection && small.matches);
-      main.querySelector(".classroom").hidden = !kit;
-      if (selection || kit)
-        button(actions, "← 大厅", "返回大厅", () => {
-          location.hash = "lobby";
-        });
-      if (!kit)
-        button(actions, "课堂版", "打开课堂版", () => {
-          location.hash = "classroom";
-        });
-    } else if (library.length && small.matches) {
-      const size = 3,
-        pages = Math.ceil(library.length / size);
-      library.forEach((card, i) => (card.hidden = Math.floor(i / size) !== page));
-      button(actions, "◀", "上一组机台", () => {
-        page--;
-        scenes();
-      }).disabled = page === 0;
-      actions.append(page + 1 + " / " + pages);
-      button(actions, "▶", "下一组机台", () => {
-        page++;
-        scenes();
-      }).disabled = page === pages - 1;
+    if (main.classList.contains("selector-shell")) {
+      const kit=location.hash==="#classroom";
+      main.querySelector(".floor-room").hidden=kit;
+      main.querySelector(".classroom").hidden=!kit;
     } else if (main.classList.contains("game-shell") && small.matches) {
       main.dataset.pane = pane;
       for (const [key, label] of [
@@ -141,7 +115,7 @@
       }
     } else {
       delete main.dataset.pane;
-      library.forEach((card) => (card.hidden = false));
+
     }
     reset();
   }
@@ -241,6 +215,7 @@
   );
   frame.addEventListener("keydown", (e) => {
     if (e.target !== frame) return;
+    if (main.classList.contains("selector-shell") && tracking && ["ArrowLeft","ArrowRight"].includes(e.key)) return;
     const delta = { ArrowLeft: [70, 0], ArrowRight: [-70, 0], ArrowUp: [0, 70], ArrowDown: [0, -70] }[e.key];
     if (delta) {
       e.preventDefault();

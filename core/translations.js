@@ -1,4 +1,12 @@
 window.LabTranslations = {
+  "全厅": "All",
+  "上一台": "Previous machine",
+  "下一台": "Next machine",
+  "启动机台": "Start machine",
+  "街机选台": "Machine select",
+  "返回选台": "Return to machine select",
+  "← 返回选台": "\u2190 Machine select",
+
   "平移": "Pan",
   "平移画布": "Pan the playfield",
   "街机画布": "Arcade canvas",

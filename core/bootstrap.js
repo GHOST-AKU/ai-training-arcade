@@ -3,7 +3,7 @@
 
   const document = global.document;
   const manifest = global.LabManifest;
-  const ASSET_VERSION = "20261203-1";
+  const ASSET_VERSION = "20261203-2";
   if (!document || !manifest) throw new Error("bootstrap.js requires lab-manifest.js");
 
   function versionAsset(source) {
@@ -42,6 +42,7 @@
       workbench.before(back);
     }
     const sources = ["./core/lab-runtime.js"];
+    if (document.querySelector(".selector-shell")) sources.push("./arcade/floor.js");
     if (definition.model) {
       sources.unshift("./models/model-core.js", definition.model);
       if (playing) {
@@ -52,6 +53,7 @@
         sources.push(definition.lab);
       }
     }
+    if (definition.model) sources.push("./arcade/play-keys.js");
     await loadScripts(sources);
     if (global.location.protocol === "file:") {
       const kit = document.querySelector(".pack-link");

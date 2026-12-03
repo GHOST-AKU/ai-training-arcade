@@ -72,6 +72,8 @@
       className: "section-link", textContent: isDeep ? "深度学习" : "机器学习",
     });
     if (active?.model) {
+      home.href = "./index.html?cabinet=" + activeId;
+      home.title = "返回选台";
       const select = makeElement("select", { className: "lab-select", attributes: { "aria-label": "切换训练场" } });
       LABS.filter((lab) => lab.model).forEach((lab) => {
         select.append?.(makeElement("option", { value: lab.href, textContent: lab.label, selected: lab.id === activeId }));
@@ -404,7 +406,11 @@
       if (event.target === overlay) close();
     };
     const handleKeydown = (event) => {
-      if (event.key === "Escape" && overlay && !overlay.hidden) close();
+      if (event.key === "Escape" && overlay && !overlay.hidden) {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        close();
+      }
     };
     expandButton?.addEventListener("click", open);
     closeButton?.addEventListener("click", handleClose);
