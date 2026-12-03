@@ -7,6 +7,37 @@
     return 1 / (1 + Math.exp(-clamp(value, -30, 30)));
   }
 
+  function binaryLogitLoss(logit, label) {
+    return Math.max(0, logit) - label * logit + Math.log1p(Math.exp(-Math.abs(logit)));
+  }
+
+  function softmax(logits) {
+    const maximum = Math.max(...logits);
+    const exponentials = logits.map((value) => Math.exp(value - maximum));
+    const sum = exponentials.reduce((total, value) => total + value, 0);
+    return exponentials.map((value) => value / sum);
+  }
+
+  function scaledDotProductAttention(queries, keys, values, { causal = false, temperature = 1 } = {}) {
+    const scale = 1 / Math.sqrt(queries[0].length);
+    const scores = queries.map((query, row) => keys.map((key, column) => {
+      if (causal && column > row) return -Infinity;
+      return scale * query.reduce((sum, value, index) => sum + value * key[index], 0);
+    }));
+    const weights = scores.map((row) => softmax(row.map((value) => value / temperature)));
+    const output = weights.map((row) => Float64Array.from(values[0], (_, component) =>
+      row.reduce((sum, weight, column) => sum + weight * values[column][component], 0)));
+    return { scores, weights, output };
+  }
+
+  function seededRandom(seed) {
+    let state = seed >>> 0;
+    return () => {
+      state = (Math.imul(state, 1664525) + 1013904223) >>> 0;
+      return state / 0x100000000;
+    };
+  }
+
   function binaryClassificationStats(
     points,
     probabilityFor,
@@ -177,12 +208,16 @@
   global.ModelCore = {
     bestBinarySplit,
     binaryClassificationStats,
+    binaryLogitLoss,
     binarySplitGain,
     clamp,
     gini,
     giniFromCounts,
     majority,
     predictTree,
+    scaledDotProductAttention,
+    seededRandom,
     sigmoid,
+    softmax,
   };
 })(typeof window === "undefined" ? globalThis : window);

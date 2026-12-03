@@ -3,7 +3,7 @@
 
   const document = global.document;
   const manifest = global.LabManifest;
-  const ASSET_VERSION = "20260922-1";
+  const ASSET_VERSION = "20261202-4";
   if (!document || !manifest) throw new Error("bootstrap.js requires lab-manifest.js");
 
   function versionAsset(source) {
@@ -29,7 +29,7 @@
 
     await loadScripts(["./core/translations.js", "./core/i18n.js"]);
     const sources = definition.model
-      ? ["./models/model-core.js", definition.model, "./core/lab-runtime.js", definition.lab]
+      ? ["./models/model-core.js", definition.model, "./core/lab-runtime.js", definition.renderer, definition.lab].filter(Boolean)
       : ["./core/lab-runtime.js"];
     await loadScripts(sources);
     global.LabI18n.start();

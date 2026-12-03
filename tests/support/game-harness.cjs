@@ -81,6 +81,7 @@ function createGame(definition) {
   evaluate("models/model-core.js", context);
   evaluate(definition.model.replace(/^\.\//, ""), context);
   evaluate("core/lab-runtime.js", context);
+  if (definition.renderer) evaluate(definition.renderer, context);
   evaluate(definition.lab.replace(/^\.\//, ""), context);
   return { element, context };
 }
