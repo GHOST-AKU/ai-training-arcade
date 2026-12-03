@@ -33,6 +33,9 @@ jobs:
       - name: Verify architecture, models, and lab flows
         run: npm test
 
+      - name: Build downloadable classroom kit
+        run: npm run classroom:pack
+
       - name: Configure Pages
         uses: actions/configure-pages@v5
 

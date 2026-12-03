@@ -5,15 +5,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>线性回归训练场</title>
     <link rel="icon" href="data:," />
-    <link rel="stylesheet" href="./styles.css?v=20261202-4" />
+    <link rel="stylesheet" href="./styles.css?v=20261203-1" />
+    <link rel="stylesheet" href="./arcade/cabinet.css?v=20261203-1" />
   </head>
-  <body class="linear-page compact-lab-page" data-lab="linear">
+  <body class="arcade-site linear-page compact-lab-page" data-lab="linear">
     <nav class="lab-switch" aria-label="切换训练场"></nav>
     <main class="game-shell">
       <section class="stage" aria-label="线性回归交互画布">
         <div class="topbar">
           <div class="title-group">
-            <p class="eyebrow">Line Fit Lab</p>
+            <p class="eyebrow">ML·01 / Line Fit Lab</p>
             <h1>线性回归训练场</h1>
             <p id="levelSubtitle" class="subtitle">调整斜率和截距，让直线贴近样本。</p>
           </div>
@@ -49,7 +50,11 @@
           <div id="levelPicker" class="choice-grid" aria-label="选择关卡"></div>
           <p id="missionText">让蓝色直线穿过点云中心，残差线越短越好。</p>
           <div class="progress-track" aria-hidden="true"><div id="progressFill"></div></div>
-        <p id="workLabel" class="work-budget" aria-live="polite"></p></section>
+        <p id="workLabel" class="work-budget" aria-live="polite"></p>
+          <div class="round-review" data-round-review hidden>
+            <strong>通关复盘</strong><p>哪几个样本还离直线最远？竖线的长度就是这一点的预测误差大小。</p>
+            <button type="button" data-review-view="residual">回看残差</button>
+          </div></section>
         <section class="panel-block controls-card">
           <h2>训练控制</h2><p class="work-rule">每次梯度更新消耗 1 点预算。学习率过大可能发散。</p>
           <label class="slider-row" for="learningRate"><span>学习率</span><strong id="rateLabel">0.25</strong></label>
@@ -91,7 +96,7 @@
         <section data-training-log data-initial-status="未训练：直线从水平线开始，等待梯度下降。" data-empty-message="还没有训练。每一步会记录 MSE、斜率、截距和拟合得分。"></section>
       </aside>
     </main>
-    <script src="./core/lab-manifest.js?v=20261202-4"></script>
-    <script src="./core/bootstrap.js?v=20261202-4"></script>
+    <script src="./core/lab-manifest.js?v=20261203-1"></script>
+    <script src="./core/bootstrap.js?v=20261203-1"></script>
   </body>
 </html>

@@ -32,6 +32,14 @@ AI Training Arcade 想再往前走一步。
 
 ---
 
+## 课堂离线版
+
+在顶栏打开「课堂版」，点「下载课堂包」。解压整个 ZIP，再双击 `index.html`。同一个文件夹可以复制给全班，字体、模型、游戏逻辑和中英双语活动单都随包提供。[课堂活动单](./classroom.txt)
+
+五个深度学习机台共提供 12 个街机关卡。玩家可以在屏幕右侧直接选关，在回合预算内提交操作，也可以撤回、重试或进入实验台。Transformer 的街机关卡固定模型权重，实验台允许从头训练。
+
+从源码制作课堂包可运行 `npm run classroom:pack`（Python 3），产物为 `downloads/ai-arcade-classroom.zip`。GitHub Pages 发布时自动生成。
+
 ## 🎮 当前训练场
 
 ### 经典机器学习

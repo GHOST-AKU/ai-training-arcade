@@ -101,7 +101,11 @@ assert(css.includes(".theme-toggle"), "styles: missing global theme toggle styli
 assert(css.includes("--ui-accent"), "styles: UI accent must be separate from model-positive green");
 assert(!css.includes("radial-gradient") && !css.includes("decor-glow"), "styles: no decorative color glows");
 assert(!/body::before\s*\{/.test(css), "styles: never place scanlines over the full page");
-assert(/\.lab-grid span\s*\{[^}]*display:\s*block/.test(css), "home: arcade card labels must stay visible");
+const cabinetCss = fs.readFileSync("arcade/cabinet.css", "utf8");
+assert(cabinetCss.includes(".cartridge") && cabinetCss.includes(".world-ticket"), "library and world covers share the cabinet stylesheet");
+for (const page of [index, machineLearning, deepLearning, ...labs.map(def => fs.readFileSync(def.href, "utf8"))]) {
+  assert(page.includes(versioned("./arcade/cabinet.css")), "every playable route needs the shared cabinet design");
+}
 assert(!/html\[data-theme="light"\]\s+\.canvas-wrap\s*\{/.test(css), "styles: canvas must keep its dark plotting surface in light mode");
 const genericButtonHover = css.match(/button:hover:not\(:disabled\)[^{]*\{([^}]*)\}/);
 assert(genericButtonHover && !/(?:^|;)\s*color\s*:/.test(genericButtonHover[1]), "styles: generic button hover must preserve component text colors");
@@ -134,7 +138,7 @@ assert(!runtime.includes("setInterval(step"), "runtime: auto training must not u
 assert(bootstrap.includes("definition.model") && bootstrap.includes("definition.lab"), "bootstrap: model/lab loading must come from manifest");
 assert(bootstrap.includes("./models/model-core.js"), "bootstrap: shared model core must load before model adapters");
 assert(bootstrap.includes("script.src = versionAsset(source)"), "bootstrap: dynamically loaded scripts must use the shared asset version");
-assert(runtime.includes('textContent: "👾 AI ARCADE"'), "navigation: preserve the AI arcade identity and mascot");
+assert(runtime.includes('textContent: "AI ARCADE"'), "navigation: preserve the AI arcade identity and mascot");
 
 const treeModel = fs.readFileSync("models/tree-model.js", "utf8");
 const forestModel = fs.readFileSync("models/forest-model.js", "utf8");

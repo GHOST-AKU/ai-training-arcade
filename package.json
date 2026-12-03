@@ -10,10 +10,11 @@
     "difficulty": "node tests/gameplay/check-gbm-difficulty.cjs && node tests/gameplay/check-other-difficulty.cjs",
     "smoke": "node tests/smoke/smoke-models.cjs && node tests/smoke/smoke-labs.cjs",
     "benchmark": "node benchmarks/benchmark-models.cjs",
-    "test": "npm run check && npm run visual:check && npm run difficulty && npm run playability && npm run i18n:check && npm run smoke",
+    "test": "npm run check && npm run visual:check && npm run difficulty && npm run playability && npm run i18n:check && npm run smoke && node tests/gameplay/check-cartridges.cjs",
     "playability": "node tests/gameplay/check-playability.cjs",
     "i18n:check": "node tests/contracts/check-i18n.cjs",
-    "qa:dom": "node tests/browser/dom-qa.cjs"
+    "qa:dom": "node tests/browser/dom-qa.cjs",
+    "classroom:pack": "python3 scripts/pack-classroom.py"
   },
   "license": "AGPL-3.0-or-later"
 }

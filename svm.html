@@ -5,15 +5,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>SVM 最大间隔训练场</title>
     <link rel="icon" href="data:," />
-    <link rel="stylesheet" href="./styles.css?v=20261202-4" />
+    <link rel="stylesheet" href="./styles.css?v=20261203-1" />
+    <link rel="stylesheet" href="./arcade/cabinet.css?v=20261203-1" />
   </head>
-  <body class="svm-page" data-lab="svm">
+  <body class="arcade-site svm-page" data-lab="svm">
     <nav class="lab-switch" aria-label="切换训练场"></nav>
     <main class="game-shell">
       <section class="stage" aria-label="支持向量机交互画布">
         <div class="topbar">
           <div class="title-group">
-            <p class="eyebrow">SVM Arcade Lab</p>
+            <p class="eyebrow">ML·05 / SVM Arcade Lab</p>
             <h1>SVM 最大间隔训练场</h1>
             <p id="levelSubtitle" class="subtitle">把决策边界推到两类样本之间，让间隔尽可能宽。</p>
           </div>
@@ -69,7 +70,11 @@
           <div class="progress-track" aria-hidden="true">
             <div id="progressFill"></div>
           </div>
-        </section>
+
+          <div class="round-review" data-round-review hidden>
+            <strong>通关复盘</strong><p>找出离间隔最近的支持向量。它们的位置限制了边界还能往哪边移动。</p>
+            <button type="button" data-review-view="support">回看支持向量</button>
+          </div></section>
         <section class="panel-block controls-card">
           <h2>训练控制</h2>
           <label class="slider-row" for="learningRate">
@@ -128,7 +133,7 @@
       </aside>
     </main>
 
-    <script src="./core/lab-manifest.js?v=20261202-4"></script>
-    <script src="./core/bootstrap.js?v=20261202-4"></script>
+    <script src="./core/lab-manifest.js?v=20261203-1"></script>
+    <script src="./core/bootstrap.js?v=20261203-1"></script>
   </body>
 </html>

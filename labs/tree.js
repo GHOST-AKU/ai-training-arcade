@@ -298,7 +298,7 @@ function pointFromCanvas(x, y, bounds) {
 
 function draw() {
   if (!state) return;
-  const rect = canvas.getBoundingClientRect();
+  const rect = runtime.canvasSize(canvas);
   const bounds = chartBounds();
   ctx.clearRect(0, 0, rect.width, rect.height);
   if (activeView === "tree") drawTree(bounds);
@@ -445,9 +445,9 @@ function handleBest() {
 }
 
 function handleCanvasClick(event) {
-  const rect = canvas.getBoundingClientRect();
   const bounds = chartBounds();
-  const point = pointFromCanvas(event.clientX - rect.left, event.clientY - rect.top, bounds);
+  const pointer = runtime.canvasPoint(canvas, event.clientX, event.clientY);
+  const point = pointFromCanvas(pointer.x, pointer.y, bounds);
   threshold.value = splitAxis === "x" ? point.x : point.y;
   thresholdLabel.textContent = Number(threshold.value).toFixed(2);
   controller.render();

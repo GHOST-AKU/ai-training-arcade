@@ -5,15 +5,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>神经网络训练场</title>
     <link rel="icon" href="data:," />
-    <link rel="stylesheet" href="./styles.css?v=20261202-4" />
+    <link rel="stylesheet" href="./styles.css?v=20261203-1" />
+    <link rel="stylesheet" href="./arcade/cabinet.css?v=20261203-1" />
   </head>
-  <body class="nn-page compact-lab-page" data-lab="nn">
+  <body class="arcade-site nn-page compact-lab-page" data-lab="nn">
     <nav class="lab-switch" aria-label="切换训练场"></nav>
     <main class="game-shell">
       <section class="stage" aria-label="神经网络交互画布">
         <div class="topbar">
           <div class="title-group">
-            <p class="eyebrow">Neural Circuit</p>
+            <p class="eyebrow">ML·08 / Neural Circuit</p>
             <h1>神经网络训练场</h1>
             <p id="levelSubtitle" class="subtitle">隐藏层先组合特征，反向传播再把误差推回权重。</p>
           </div>
@@ -50,7 +51,11 @@
           <div id="levelPicker" class="choice-grid" aria-label="选择关卡"></div>
           <p id="missionText">用隐藏层弯出非线性边界，解决线性模型切不开的样本。</p>
           <div class="progress-track" aria-hidden="true"><div id="progressFill"></div></div>
-        <p id="workLabel" class="work-budget" aria-live="polite"></p></section>
+        <p id="workLabel" class="work-budget" aria-live="polite"></p>
+          <div class="round-review" data-round-review hidden>
+            <strong>通关复盘</strong><p>找两种不同的隐藏特征。输出层怎样把它们组合成弯曲边界？</p>
+            <button type="button" data-review-view="neurons">回看隐藏层</button>
+          </div></section>
         <section class="panel-block controls-card">
           <h2>训练控制</h2><p class="work-rule">每个 epoch 消耗 1 点预算。批次越大，留给下一步的预算越少。</p>
           <label class="slider-row" for="learningRate"><span>学习率</span><strong id="rateLabel">0.35</strong></label>
@@ -92,7 +97,7 @@
         <section data-training-log data-initial-status="未训练：隐藏层还没有形成有效特征。" data-empty-message="还没有训练。每批会记录损失、正确率、权重强度和网络得分。"></section>
       </aside>
     </main>
-    <script src="./core/lab-manifest.js?v=20261202-4"></script>
-    <script src="./core/bootstrap.js?v=20261202-4"></script>
+    <script src="./core/lab-manifest.js?v=20261203-1"></script>
+    <script src="./core/bootstrap.js?v=20261203-1"></script>
   </body>
 </html>

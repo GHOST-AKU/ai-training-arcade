@@ -208,7 +208,7 @@ function setView(next) {
 }
 
 function bounds() {
-  const rect = canvas.getBoundingClientRect();
+  const rect = runtime.canvasSize(canvas);
   if (rect.width < 700) {
     const panelHeight = Math.min(280, Math.max(230, rect.height * 0.52));
     const gap = 12;

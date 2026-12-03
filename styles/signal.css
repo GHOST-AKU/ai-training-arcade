@@ -27,67 +27,6 @@ html[data-theme="light"] .signal-lab {
   --signal-outer-accent: #316919;
 }
 
-.signal-lab .lab-switch {
-  width: calc(100% - 2 * clamp(16px, 2.8vw, 44px));
-  max-width: 1520px;
-  padding: 10px 0;
-  min-height: 58px;
-  gap: 0;
-  border: 0;
-  border-bottom: 1px solid var(--signal-outer-rule);
-  background: transparent;
-  box-shadow: none;
-}
-
-.signal-lab .lab-switch a {
-  color: var(--signal-outer-muted);
-  font-size: 17px;
-  text-shadow: none;
-  letter-spacing: 0;
-  padding-inline: clamp(12px, 1.7vw, 26px);
-  border-inline-start: 1px solid var(--signal-outer-rule);
-  line-height: 1.15;
-}
-
-.signal-lab .lab-switch a:hover,
-.signal-lab .lab-switch [aria-current="page"] { color: var(--signal-outer-accent); }
-.signal-lab .lab-switch [aria-current="page"] { font-weight: 700; }
-.signal-lab .lab-switch .brand-lockup {
-  display: inline-flex;
-  gap: 10px;
-  align-items: center;
-  padding-inline-start: 0;
-  border: 0;
-  color: var(--signal-outer-ink);
-  font-weight: 700;
-  letter-spacing: .025em;
-  font-size: 20px;
-}
-
-.signal-lab .brand-lockup::before {
-  content: "";
-  display: block;
-  width: 18px;
-  height: 18px;
-  border: 5px solid var(--signal-outer-accent);
-  border-bottom-width: 7px;
-  box-sizing: border-box;
-}
-
-.signal-lab .preferences { gap: 6px; }
-.signal-lab .preferences button {
-  min-width: 40px;
-  min-height: 34px;
-  padding: 3px 8px;
-  background: transparent;
-  color: var(--signal-outer-ink);
-  border: 1px solid transparent;
-  box-shadow: none;
-  text-shadow: none;
-  font-size: 14px;
-}
-.signal-lab .preferences button:hover { border-color: var(--signal-outer-rule); }
-
 .signal-shell {
   width: calc(100% - 2 * clamp(16px, 2.8vw, 44px));
   max-width: 1520px;
@@ -391,9 +330,6 @@ html[data-theme="light"] .signal-lab {
   .transformer-heads { gap: 14px; }
 }
 @media (max-width: 760px) {
-  .signal-lab .lab-switch { flex-wrap: wrap; gap: 8px 0; }
-  .signal-lab .lab-switch a { font-size: 15px; padding-inline: 10px; }
-  .signal-lab .lab-switch .brand-lockup { font-size: 18px; }
   .signal-layout { grid-template-columns: minmax(0, 1fr); }
   .signal-rail { border-inline-start: 0; border-top: 1px solid var(--signal-line); }
   .transformer-training { grid-row: 1; display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); column-gap: 12px; border-top: 0; border-bottom: 1px solid var(--signal-line); }
@@ -402,12 +338,7 @@ html[data-theme="light"] .signal-lab {
   .train-score .signal-number { font-size: clamp(39px, 9vw, 72px); }
 }
 @media (max-width: 530px) {
-  .signal-lab .lab-switch .section-link { display: none; }
   .signal-lab .brand-lockup::before { width: 13px; height: 13px; border-width: 3px; }
-  .signal-lab .lab-switch a { padding-inline: 8px; font-size: 14px; }
-  .signal-lab .lab-switch .brand-lockup { font-size: 15px; gap: 6px; }
-  .signal-lab .preferences { margin-left: 0; margin-inline-start: auto; gap: 2px; }
-  .signal-lab .preferences button { min-width: 27px; padding-inline: 4px; font-size: 12px; }
   .signal-lab .signal-header h1 { font-size: clamp(39px, 12vw, 60px); }
   .attention-plots { grid-template-columns: minmax(0, 1fr); }
   .attention-flow { min-height: 252px; }

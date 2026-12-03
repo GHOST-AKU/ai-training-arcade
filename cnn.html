@@ -5,12 +5,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>CNN 像素识别</title>
     <link rel="icon" href="data:," />
-    <link rel="stylesheet" href="./styles.css?v=20261202-4" />
-    <link rel="stylesheet" href="./styles/cnn.css?v=20261202-4" />
+    <link rel="stylesheet" href="./styles.css?v=20261203-1" />
+    <link rel="stylesheet" href="./styles/cnn.css?v=20261203-1" />
+    <link rel="stylesheet" href="./arcade/cabinet.css?v=20261203-1" />
   </head>
-  <body class="cnn-page" data-lab="cnn">
+  <body class="arcade-site cnn-page" data-lab="cnn">
     <nav class="lab-switch" aria-label="切换训练场"></nav>
-    <main class="game-shell">
+    <main id="cartridgeGame" hidden></main>
+    <main data-workbench hidden class="game-shell">
       <section class="stage" aria-label="CNN 交互画布">
         <div class="topbar">
           <div class="title-group">
@@ -104,7 +106,7 @@
         <section data-training-log data-initial-status="等待开始" data-empty-message="每批记录 CNN 的训练损失和两个模型的测试正确率。"></section>
       </aside>
     </main>
-    <script src="./core/lab-manifest.js?v=20261202-4"></script>
-    <script src="./core/bootstrap.js?v=20261202-4"></script>
+    <script src="./core/lab-manifest.js?v=20261203-1"></script>
+    <script src="./core/bootstrap.js?v=20261203-1"></script>
   </body>
 </html>

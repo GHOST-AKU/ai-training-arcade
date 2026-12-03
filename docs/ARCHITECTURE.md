@@ -9,7 +9,7 @@ ai-training-arcade/             # 本地目录沿用 gbm-gradient-game
 ├── deep-learning.html          # 深度学习板块与五个训练场入口
 ├── <id>.html                   # 十三个训练场的稳定入口
 ├── styles.css                  # 全站样式与视觉变量
-├── styles/home.css             # 新首页独立样式
+├── arcade/                     # 统一街机界面、像素图案及深度学习回合玩法
 ├── assets/                     # 随站点分发的字体等静态资源及许可证
 ├── core/                       # 共享运行时、加载入口、清单和中英文支持
 ├── labs/                       # 每个训练场的关卡、交互状态与绘制
@@ -39,11 +39,12 @@ ai-training-arcade/             # 本地目录沿用 gbm-gradient-game
 
 ## 依赖和职责
 
-首页提供机器学习和深度学习入口，强化学习显示施工中。两个板块页通过共享加载流程加载导航、主题与语言。深度学习训练场在 manifest 中关联所属板块，直接打开训练场时也可通过导航返回板块。
+首页提供机器学习、深度学习和课堂包入口。两个板块页通过共享加载流程加载导航、主题与语言。深度学习训练场在 manifest 中关联所属板块，直接打开训练场时也可通过导航返回板块。
 
 - `core/lab-manifest.js`：训练场 ID、页面、算法、交互脚本、导航和 smoke 参数的集中清单。部分专项 QA 仍有自己的覆盖列表，新增训练场时要检查。
 - `core/bootstrap.js`：按照清单加载模型、共享运行时和训练场脚本，并处理资源版本参数。
 - `core/lab-runtime.js`：共享控制器、历史、自动训练、日志、Canvas、主题和通用界面行为。
+- `arcade/missions.js` 定义五台深度学习街机的判定和目标，`arcade/player.js` 处理回合、预算、撤回和重试。各机台的 `?mode=lab` 链接进入原有实验台。
 - `core/signal-views.js`：Self-Attention 和 Transformer 共用的 token 控件和可键盘操作的矩阵。
 - `core/i18n.js`、`core/translations.js`：语言处理与翻译文本。
 - `models/model-core.js`：共享数学工具；`models/<id>-model.js`：算法计算。算法层不引用页面层。

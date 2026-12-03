@@ -47,7 +47,7 @@ async function main() {
     assert(window.LabRuntime, `${id}: boot`);
     assert.strictEqual(document.querySelectorAll('.theme-toggle').length, 1);
     assert.strictEqual(document.querySelectorAll('.language-toggle').length, 1);
-    assert.strictEqual(document.querySelectorAll('.lab-select option').length, 9);
+    assert.strictEqual(document.querySelectorAll('.lab-select option').length, id === 'index' ? 0 : 13);
     for (const detail of document.querySelectorAll('details')) assert.strictEqual(detail.firstElementChild.tagName, 'SUMMARY', `${id}: details summary must be the first child`);
     const click = (s) => { const e = document.querySelector(s); assert(e, s); e.click(); };
     click('.theme-toggle'); assert.strictEqual(document.documentElement.dataset.theme, 'light');

@@ -5,15 +5,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>随机森林训练场</title>
     <link rel="icon" href="data:," />
-    <link rel="stylesheet" href="./styles.css?v=20261202-4" />
+    <link rel="stylesheet" href="./styles.css?v=20261203-1" />
+    <link rel="stylesheet" href="./arcade/cabinet.css?v=20261203-1" />
   </head>
-  <body class="forest-page compact-lab-page" data-lab="forest">
+  <body class="arcade-site forest-page compact-lab-page" data-lab="forest">
     <nav class="lab-switch" aria-label="切换训练场"></nav>
     <main class="game-shell">
       <section class="stage" aria-label="随机森林交互画布">
         <div class="topbar">
           <div class="title-group">
-            <p class="eyebrow">Forest Vote</p>
+            <p class="eyebrow">ML·06 / Forest Vote</p>
             <h1>随机森林训练场</h1>
             <p id="levelSubtitle" class="subtitle">每棵树看一部分样本和特征，最后一起投票。</p>
           </div>
@@ -50,7 +51,11 @@
           <div id="levelPicker" class="choice-grid" aria-label="选择关卡"></div>
           <p id="missionText">让多棵小树并联投票，减少单棵树的偶然错误。</p>
           <div class="progress-track" aria-hidden="true"><div id="progressFill"></div></div>
-        <p id="workLabel" class="work-budget" aria-live="polite"></p></section>
+        <p id="workLabel" class="work-budget" aria-live="polite"></p>
+          <div class="round-review" data-round-review hidden>
+            <strong>通关复盘</strong><p>找一块投票接近平手的区域。即使多数票正确，树之间也可能意见不同。</p>
+            <button type="button" data-review-view="margin">回看投票</button>
+          </div></section>
         <section class="panel-block controls-card">
           <h2>训练控制</h2><p class="work-rule">每棵树按 (2^深度 − 1) × 候选特征数计费。深树更贵。</p>
           <label class="slider-row" for="maxDepth"><span>树深度</span><strong id="depthLabel">3</strong></label>
@@ -98,7 +103,7 @@
         <section data-training-log data-initial-status="未训练：森林里还没有树。" data-empty-message="还没有造林。每棵树会记录袋外估计、投票信心和森林得分。"></section>
       </aside>
     </main>
-    <script src="./core/lab-manifest.js?v=20261202-4"></script>
-    <script src="./core/bootstrap.js?v=20261202-4"></script>
+    <script src="./core/lab-manifest.js?v=20261203-1"></script>
+    <script src="./core/bootstrap.js?v=20261203-1"></script>
   </body>
 </html>

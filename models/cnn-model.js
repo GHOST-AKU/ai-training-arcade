@@ -182,5 +182,5 @@
     return next;
   }
 
-  global.CnnModel = { imageSize, kernelSize, mapSize, makeDataset, makeNetwork, forward, evaluate, train };
+  global.CnnModel = { imageSize, kernelSize, mapSize, convolve, makeDataset, makeNetwork, forward, evaluate, train };
 })(typeof window === "undefined" ? globalThis : window);

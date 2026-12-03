@@ -5,12 +5,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Transformer · AI Arcade</title>
     <link rel="icon" href="data:," />
-    <link rel="stylesheet" href="./styles.css?v=20261202-4" />
-    <link rel="stylesheet" href="./styles/signal.css?v=20261202-4" />
+    <link rel="stylesheet" href="./styles.css?v=20261203-1" />
+    <link rel="stylesheet" href="./styles/signal.css?v=20261203-1" />
+    <link rel="stylesheet" href="./arcade/cabinet.css?v=20261203-1" />
   </head>
-  <body class="signal-lab" data-lab="transformer">
+  <body class="arcade-site signal-lab" data-lab="transformer">
     <nav class="lab-switch" aria-label="切换训练场"></nav>
-    <main class="signal-shell">
+    <main id="cartridgeGame" hidden></main>
+    <main data-workbench hidden class="signal-shell">
       <header class="signal-header">
         <h1>Transformer</h1>
         <p>训练一个小模型，预测下一个值。</p>
@@ -95,7 +97,7 @@
         </footer>
       </div>
     </main>
-    <script src="./core/lab-manifest.js?v=20261202-4"></script>
-    <script src="./core/bootstrap.js?v=20261202-4"></script>
+    <script src="./core/lab-manifest.js?v=20261203-1"></script>
+    <script src="./core/bootstrap.js?v=20261203-1"></script>
   </body>
 </html>

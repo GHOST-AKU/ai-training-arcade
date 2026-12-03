@@ -315,7 +315,7 @@ function setView(view) {
 }
 
 function chartBounds() {
-  const rect = canvas.getBoundingClientRect();
+  const rect = runtime.canvasSize(canvas);
   const isSmall = rect.width < 560;
   const left = isSmall ? 2 : 4;
   const right = isSmall ? rect.width - 4 : rect.width - 6;
@@ -338,7 +338,7 @@ function pointFromCanvas(x, y, bounds) {
 
 function draw() {
   if (!state) return;
-  const rect = canvas.getBoundingClientRect();
+  const rect = runtime.canvasSize(canvas);
   const bounds = chartBounds();
   ctx.clearRect(0, 0, rect.width, rect.height);
   drawBackdrop(rect, bounds);
