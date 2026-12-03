@@ -100,7 +100,8 @@ async function main() {
     click('.language-toggle'); await pause();
     assert.strictEqual(document.documentElement.lang, 'zh-CN');
     assert.strictEqual(getState(), stateBeforeSwitch);
-    assert(/[\u4e00-\u9fff]/.test(document.querySelector('h1').textContent));
+    const localizedCopy = document.querySelector(id === 'index' ? '#cabinetGoal' : 'h1');
+    assert(/[\u4e00-\u9fff]/.test(localizedCopy.textContent));
     assert.deepStrictEqual(errors, [], `${id}: browser-script errors`);
     dom.window.close();
     process.stdout.write(`${id}: DOM, events, translation and state checks passed\n`);
