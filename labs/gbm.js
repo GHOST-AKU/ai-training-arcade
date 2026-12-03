@@ -316,7 +316,7 @@ function py(value, bounds) {
 
 function draw() {
   if (!state) return;
-  const rect = canvas.getBoundingClientRect();
+  const rect = runtime.canvasSize(canvas);
   const bounds = chartBounds();
   ctx.clearRect(0, 0, rect.width, rect.height);
   drawBackdrop(rect, bounds);

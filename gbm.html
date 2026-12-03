@@ -5,15 +5,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>梯度提升机训练场</title>
     <link rel="icon" href="data:," />
-    <link rel="stylesheet" href="./styles.css?v=20261202-4" />
+    <link rel="stylesheet" href="./styles.css?v=20261203-2" />
+    <link rel="stylesheet" href="./arcade/cabinet.css?v=20261203-2" />
   </head>
-  <body class="gbm-page" data-lab="gbm">
+  <body class="arcade-site gbm-page" data-lab="gbm">
     <nav class="lab-switch" aria-label="切换训练场"></nav>
     <main class="game-shell">
       <section class="stage" aria-label="梯度提升机交互画布">
         <div class="topbar">
           <div class="title-group">
-            <p class="eyebrow">Boost Lab</p>
+            <p class="eyebrow">ML·07 / Boost Lab</p>
             <h1>梯度提升机训练场</h1>
             <p id="levelSubtitle" class="subtitle">每一棵小树都只追上一轮没解释掉的残差。</p>
           </div>
@@ -75,7 +76,11 @@
             <li><b>2</b><span>点一次训练：弱树会追红色残差。</span></li>
             <li><b>3</b><span>切到弱树：看本轮贡献如何叠加成新模型。</span></li>
           </ol></details>
-        <p id="workLabel" class="work-budget" aria-live="polite"></p></section>
+        <p id="workLabel" class="work-budget" aria-live="polite"></p>
+          <div class="round-review" data-round-review hidden>
+            <strong>通关复盘</strong><p>看看最后一棵小树在哪些位置向上或向下修正了预测。</p>
+            <button type="button" data-review-view="learner">回看弱学习器</button>
+          </div></section>
         <section class="panel-block controls-card">
           <h2>训练控制</h2><p class="work-rule">每个分段消耗 1 点预算。先观察残差，再选树的大小。</p>
           <label class="slider-row" for="learningRate">
@@ -138,7 +143,7 @@
       </aside>
     </main>
 
-    <script src="./core/lab-manifest.js?v=20261202-4"></script>
-    <script src="./core/bootstrap.js?v=20261202-4"></script>
+    <script src="./core/lab-manifest.js?v=20261203-2"></script>
+    <script src="./core/bootstrap.js?v=20261203-2"></script>
   </body>
 </html>

@@ -5,15 +5,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>逻辑回归训练场</title>
     <link rel="icon" href="data:," />
-    <link rel="stylesheet" href="./styles.css?v=20261202-4" />
+    <link rel="stylesheet" href="./styles.css?v=20261203-2" />
+    <link rel="stylesheet" href="./arcade/cabinet.css?v=20261203-2" />
   </head>
-  <body class="logistic-page compact-lab-page" data-lab="logistic">
+  <body class="arcade-site logistic-page compact-lab-page" data-lab="logistic">
     <nav class="lab-switch" aria-label="切换训练场"></nav>
     <main class="game-shell">
       <section class="stage" aria-label="逻辑回归交互画布">
         <div class="topbar">
           <div class="title-group">
-            <p class="eyebrow">Sigmoid Gate</p>
+            <p class="eyebrow">ML·02 / Sigmoid Gate</p>
             <h1>逻辑回归训练场</h1>
             <p id="levelSubtitle" class="subtitle">把线性得分压进 sigmoid，输出属于正类的概率。</p>
           </div>
@@ -50,7 +51,11 @@
           <div id="levelPicker" class="choice-grid" aria-label="选择关卡"></div>
           <p id="missionText">让高概率区域覆盖正类，低概率区域覆盖负类。</p>
           <div class="progress-track" aria-hidden="true"><div id="progressFill"></div></div>
-        </section>
+
+          <div class="round-review" data-round-review hidden>
+            <strong>通关复盘</strong><p>沿着分类边界找一圈。哪些点已经分对，模型却还拿不准？</p>
+            <button type="button" data-review-view="prob">回看概率</button>
+          </div></section>
         <section class="panel-block controls-card">
           <h2>训练控制</h2>
           <label class="slider-row" for="learningRate"><span>学习率</span><strong id="rateLabel">0.50</strong></label>
@@ -92,7 +97,7 @@
         <section data-training-log data-initial-status="未训练：所有点先按初始概率判断。" data-empty-message="还没有训练。每一步会记录交叉熵、正确率、权重和分类得分。"></section>
       </aside>
     </main>
-    <script src="./core/lab-manifest.js?v=20261202-4"></script>
-    <script src="./core/bootstrap.js?v=20261202-4"></script>
+    <script src="./core/lab-manifest.js?v=20261203-2"></script>
+    <script src="./core/bootstrap.js?v=20261203-2"></script>
   </body>
 </html>

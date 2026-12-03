@@ -5,12 +5,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>RNN 序列记忆</title>
     <link rel="icon" href="data:," />
-    <link rel="stylesheet" href="./styles.css?v=20261202-4" />
-    <link rel="stylesheet" href="./styles/rnn.css?v=20261202-4" />
+    <link rel="stylesheet" href="./styles.css?v=20261203-2" />
+    <link rel="stylesheet" href="./styles/rnn.css?v=20261203-2" />
+    <link rel="stylesheet" href="./arcade/cabinet.css?v=20261203-2" />
   </head>
-  <body class="sequence-page" data-lab="rnn">
+  <body class="arcade-site sequence-page" data-lab="rnn">
     <nav class="lab-switch" aria-label="切换训练场"></nav>
-    <main class="game-shell">
+    <main id="cartridgeGame" hidden></main>
+    <main data-workbench hidden class="game-shell">
       <section class="stage" aria-label="RNN 交互画布">
         <div class="topbar">
           <div class="title-group">
@@ -88,7 +90,7 @@
         <section data-training-log data-initial-status="等待开始" data-empty-message="每批记录训练损失，以及两种输入方式的测试正确率。"></section>
       </aside>
     </main>
-    <script src="./core/lab-manifest.js?v=20261202-4"></script>
-    <script src="./core/bootstrap.js?v=20261202-4"></script>
+    <script src="./core/lab-manifest.js?v=20261203-2"></script>
+    <script src="./core/bootstrap.js?v=20261203-2"></script>
   </body>
 </html>

@@ -47,6 +47,14 @@ The player is not just observing the algorithm from the outside.
 | 🧠 **Neural Network** | Experiment with hidden layers, weights, and backpropagation |
 | 🌲🌲🌲 **Random Forest** | Explore ensemble learning, randomness, and voting |
 
+### Offline classroom kit
+
+Open **Classroom kit** in the top bar, select **Download classroom kit**, unzip the whole folder and open `index.html`. Every cabinet, font and model runs locally. The bilingual lesson sheet includes a 15-minute paired experiment. [Classroom activity sheet](./classroom.txt)
+
+The five deep-learning cabinets offer 12 playable rounds. Pick a round, spend a turn, inspect the result, undo or retry. Open the workbench to explore the underlying model. The Transformer game uses frozen weights, while the workbench supports training from scratch.
+
+Maintainers can run `npm run classroom:pack` with Python 3 to build `downloads/ai-arcade-classroom.zip`. Pages builds this download during deployment.
+
 ### Deep Learning
 
 | Training Ground | What you play with |

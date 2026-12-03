@@ -286,7 +286,7 @@ function pointFromCanvas(x, y, bounds) {
 
 function draw() {
   if (!state) return;
-  const rect = canvas.getBoundingClientRect();
+  const rect = runtime.canvasSize(canvas);
   const bounds = chartBounds();
   ctx.clearRect(0, 0, rect.width, rect.height);
   if (activeView === "loss") drawLoss(bounds);
@@ -384,10 +384,8 @@ function drawLoss(bounds) {
 }
 
 function nearestCentroidAt(clientX, clientY) {
-  const rect = canvas.getBoundingClientRect();
   const bounds = chartBounds();
-  const x = clientX - rect.left;
-  const y = clientY - rect.top;
+  const { x, y } = runtime.canvasPoint(canvas, clientX, clientY);
   let best = null;
   let bestDistance = 24;
   state.centroids.forEach((centroid, index) => {
@@ -412,9 +410,9 @@ function handlePointerDown(event) {
 
 function handlePointerMove(event) {
   if (dragging === null) return;
-  const rect = canvas.getBoundingClientRect();
   const bounds = chartBounds();
-  const point = pointFromCanvas(event.clientX - rect.left, event.clientY - rect.top, bounds);
+  const pointer = runtime.canvasPoint(canvas, event.clientX, event.clientY);
+  const point = pointFromCanvas(pointer.x, pointer.y, bounds);
   const centroid = state.centroids[dragging];
   centroid.lastX = centroid.x;
   centroid.lastY = centroid.y;

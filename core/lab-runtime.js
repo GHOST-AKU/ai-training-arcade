@@ -50,32 +50,42 @@
     return filename === "index.html" || filename === "" ? "home" : filename.replace(/\.html$/i, "");
   }
 
+  function canvasSize(canvas) {
+    const rect = canvas.getBoundingClientRect();
+    return { width: canvas.clientWidth || rect.width, height: canvas.clientHeight || rect.height };
+  }
+
+  function canvasPoint(canvas, clientX, clientY) {
+    const rect = canvas.getBoundingClientRect();
+    const size = canvasSize(canvas);
+    return { x: (clientX - rect.left) * size.width / rect.width, y: (clientY - rect.top) * size.height / rect.height };
+  }
+
   function renderNavigation(container = query(".lab-switch"), activeId = inferLabId()) {
     if (!container) return;
-    const home = makeElement("a", { href: "./index.html", className: "brand-lockup", textContent: "👾 AI ARCADE" });
+    const home = makeElement("a", { href: "./index.html", className: "brand-lockup", textContent: "AI ARCADE" });
     const active = LABS.find((lab) => lab.id === activeId);
-    const worldId = active?.world;
-    const world = LABS.find((lab) => lab.id === worldId);
+    const worldId = active?.world || document.body?.dataset?.section;
+    const isDeep = worldId === "deep-learning";
     const section = makeElement("a", {
-      href: world?.href || "./machine-learning.html",
-      className: "section-link",
-      textContent: world?.label || "机器学习",
+      href: isDeep ? "./deep-learning.html" : "./machine-learning.html",
+      className: "section-link", textContent: isDeep ? "深度学习" : "机器学习",
     });
-    const select = makeElement("select", { className: "lab-select", attributes: { "aria-label": "切换训练场" } });
-    LABS.forEach((lab) => {
-      const option = makeElement("option", { value: lab.href, textContent: lab.label, selected: lab.id === activeId });
-      select.append?.(option);
-    });
-    select.addEventListener("change", () => { global.location.href = select.value; });
-    const siblings = active?.renderer ? LABS.filter((lab) => lab.renderer === active.renderer) : [];
-    if (siblings.length) home.textContent = "AI ARCADE";
-    const links = siblings.map((lab) => makeElement("a", {
-      href: lab.href,
-      textContent: lab.label,
-      className: "lab-direct",
-      attributes: lab.id === activeId ? { "aria-current": "page" } : {},
-    }));
-    replaceChildren(container, [home, section, ...(links.length ? links : [select])].filter(Boolean));
+    if (active?.model) {
+      home.href = "./index.html?cabinet=" + activeId;
+      home.title = "返回选台";
+      const select = makeElement("select", { className: "lab-select", attributes: { "aria-label": "切换训练场" } });
+      LABS.filter((lab) => lab.model).forEach((lab) => {
+        select.append?.(makeElement("option", { value: lab.href, textContent: lab.label, selected: lab.id === activeId }));
+      });
+      select.addEventListener("change", () => { global.location.href = select.value; });
+      replaceChildren(container, [home, section, select]);
+    } else {
+      replaceChildren(container, [home,
+        makeElement("a", { href: "./index.html#machines", textContent: "机台目录" }),
+        makeElement("a", { href: "./index.html#classroom", textContent: "课堂版" }),
+      ]);
+    }
     if (container.dataset) container.dataset.labNav = activeId;
   }
 
@@ -172,6 +182,8 @@
     const label = query("#outcomeLabel");
     setText(label, cleared ? "已达标 · 可以进入下一关" : "观察变化，再决定下一步");
     if (label?.dataset) label.dataset.cleared = String(cleared);
+    const review = query("[data-round-review]");
+    if (review) review.hidden = !cleared;
   }
 
   // Work is counted per update or allocated tree capacity, not per button click.
@@ -394,7 +406,11 @@
       if (event.target === overlay) close();
     };
     const handleKeydown = (event) => {
-      if (event.key === "Escape" && overlay && !overlay.hidden) close();
+      if (event.key === "Escape" && overlay && !overlay.hidden) {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        close();
+      }
     };
     expandButton?.addEventListener("click", open);
     closeButton?.addEventListener("click", handleClose);
@@ -501,7 +517,7 @@
     const scheduler = createRenderScheduler(() => draw(metrics));
 
     function measure() {
-      const rect = canvas.getBoundingClientRect();
+      const rect = canvasSize(canvas);
       const width = Math.max(minWidth, Math.floor(rect.width || canvas.clientWidth || minWidth));
       const height = Math.max(minHeight, Math.floor(rect.height || canvas.clientHeight || minHeight));
       const pixelRatio = Math.max(1, Math.min(maxDpr, global.devicePixelRatio || 1));
@@ -685,7 +701,7 @@
     const yDomain = options.yDomain || [-1, 1];
     const padding = { left: 4, top: 4, right: 6, bottom: 10, ...(options.padding || {}) };
 
-    function bounds(rect = canvas.getBoundingClientRect()) {
+    function bounds(rect = canvasSize(canvas)) {
       const left = padding.left;
       const top = padding.top;
       const right = Math.max(left + 1, rect.width - padding.right);
@@ -948,6 +964,8 @@
     createCartesianPlane,
     createFieldRenderer,
     createHistory,
+    canvasSize,
+    canvasPoint,
     createLabController,
     createMemo,
     createRenderScheduler,

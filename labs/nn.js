@@ -173,7 +173,7 @@ function setView(next) {
 }
 
 function layout() {
-  const rect = canvas.getBoundingClientRect();
+  const rect = runtime.canvasSize(canvas);
   if (rect.width < 600) {
     const plotHeight = Math.max(200, rect.height * 0.45);
     return {

@@ -1,62 +1,28 @@
 <!doctype html>
 <html lang="zh-CN">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>AI Training Arcade</title>
-    <link rel="icon" href="data:," />
-    <link rel="stylesheet" href="./styles.css?v=20261202-4" />
-    <link rel="stylesheet" href="./styles/home.css?v=20261202-4" />
-  </head>
-  <body class="home-page portal-page" data-lab="home">
-    <a class="portal-skip" href="#worlds">选择板块</a>
-    <nav class="lab-switch" aria-label="切换训练场"></nav>
-    <main class="portal-shell">
-      <header class="portal-hero">
-        <div>
-          <p class="portal-kicker">AI TRAINING ARCADE / SELECT YOUR WORLD</p>
-          <h1>把好奇心，<br /><span>变成下一步。</span></h1>
-          <p class="portal-description">一座可以玩的 AI 街机厅。调整、尝试、观察，让抽象的算法成为你亲手通关的挑战。</p>
-        </div>
-        <div class="portal-token" aria-hidden="true">
-          <span>INSERT CURIOSITY</span>
-          <svg viewBox="0 0 120 100" fill="currentColor"><path d="M30 10h10v10H30zm50 0h10v10H80zM40 20h40v10H40zM20 30h80v10H20zM10 40h100v30H10zM0 50h10v30H0zm110 0h10v30h-10zM20 70h20v10H20zm60 0h20v10H80zM30 80h20v10H30zm40 0h20v10H70z"/><path fill="var(--surface)" d="M30 40h10v10H30zm50 0h10v10H80z"/></svg>
-          <span>LEARN BY PLAYING</span>
-        </div>
-      </header>
-      <section id="worlds" aria-labelledby="worlds-title">
-        <div class="portal-section-heading"><h2 id="worlds-title">选择你的探索方向</h2><span>02 OPEN / 01 BUILDING</span></div>
-        <div class="world-grid">
-          <a class="world-card world-open" href="./machine-learning.html" aria-labelledby="ml-title ml-action">
-            <div class="world-meta"><span>WORLD 01</span><span class="world-status status-open">已开放</span></div>
-            <div class="world-art" aria-hidden="true">
-              <svg viewBox="0 0 440 180" fill="none">
-                <path class="diagram-grid" d="M20 40h400M20 90h400M20 140h400M70 15v150M170 15v150M270 15v150M370 15v150"/>
-                <path class="diagram-axis" d="M20 10v155h400"/>
-                <path class="diagram-fit" d="m38 142 360-108"/>
-                <path class="diagram-points" d="M60 122h9v9h-9zm36 7h9v9h-9zm34-36h9v9h-9zm45 3h9v9h-9zm38-30h9v9h-9zm39 10h9v9h-9zm39-37h9v9h-9zm41 14h9v9h-9zm39-33h9v9h-9z"/>
-              </svg>
-              <span>DATA → PATTERN → DISCOVERY</span>
-            </div>
-            <div class="world-copy"><p class="world-english">MACHINE LEARNING</p><h3 id="ml-title">机器学习</h3><p>从一条直线到一片森林。找出数据中的规律，训练你的第一个模型。</p></div>
-            <div class="world-entry"><span>8 个训练场 · 26 个关卡</span><strong id="ml-action"><span>进入板块</span><span aria-hidden="true">↗</span></strong></div>
-          </a>
-          <a class="world-card world-open world-deep" href="./deep-learning.html" aria-labelledby="dl-title dl-action">
-            <div class="world-meta"><span>WORLD 02</span><span class="world-status status-open">已开放</span></div>
-            <div class="world-copy"><div class="world-mini-art" aria-hidden="true">▦ → ▩ → ▪</div><p class="world-english">DEEP LEARNING</p><h3 id="dl-title">深度学习</h3><p>训练网络从像素中提取特征，在序列中保留信息。</p></div>
-            <div class="world-entry"><span>5 个训练场 · 8 个关卡</span><strong id="dl-action"><span>进入板块</span><span aria-hidden="true">↗</span></strong></div>
-          </a>
-          <article class="world-card world-building world-rl" aria-labelledby="rl-title">
-            <div class="world-meta"><span>WORLD 03</span><span class="world-status">施工中</span></div>
-            <div class="world-copy"><div class="world-mini-art" aria-hidden="true">⌖ · · → ⚑</div><p class="world-english">REINFORCEMENT LEARNING</p><h3 id="rl-title">强化学习</h3><p>每一步都是选择。在尝试与奖励之间，学会走出自己的路线。</p></div>
-            <div class="world-planned"><span>规划方向</span><span>Grid World / Q-Learning</span></div>
-            <p class="world-unavailable">正在建造，暂未开放</p>
-          </article>
-        </div>
-      </section>
-      <footer class="portal-footer"><span>不必先懂所有原理，从一次尝试开始。</span><span>AI TRAINING ARCADE ✦</span></footer>
-    </main>
-    <script src="./core/lab-manifest.js?v=20261202-4"></script>
-    <script src="./core/bootstrap.js?v=20261202-4"></script>
-  </body>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AI Training Arcade</title>
+  <link rel="icon" href="./arcade/art/ml.png" />
+  <link rel="stylesheet" href="./styles.css?v=20261203-2" />
+  <link rel="stylesheet" href="./arcade/cabinet.css?v=20261203-2" />
+</head>
+<body class="home-page arcade-site" data-lab="home"><nav class="lab-switch" aria-label="切换训练场"></nav>
+<main class="selector-shell">
+ <section class="floor-room" aria-label="街机选台">
+  <div class="glass"><canvas id="hall" width="768" height="290" aria-hidden="true"></canvas></div>
+  <div class="control-deck">
+   <div class="direction-pad"><button id="previousCabinet" aria-label="上一台">◀</button><button id="nextCabinet" aria-label="下一台">▶</button></div>
+   <div class="cartridge-label" aria-live="polite"><small id="bayNumber"></small><h1 id="cabinetTitle"></h1><p id="cabinetGoal"></p></div>
+   <a id="startCabinet" href="./attention.html" aria-label="启动机台"><i></i><span>START</span></a>
+  </div>
+  <div class="bank-switch"><a href="./index.html">全厅</a><a href="./machine-learning.html">机器学习</a><a href="./deep-learning.html">深度学习</a><small>← → &nbsp; / &nbsp; ENTER</small></div>
+ </section>  <section class="classroom" id="classroom" hidden><div><small>CLASSROOM EDITION</small><h2>把街机厅带进教室</h2>
+  <p>全套机台、模型和课堂活动单。解压后双击 index.html，断网也能玩。</p></div>
+  <a class="ghost-box pack-link" href="./downloads/ai-arcade-classroom.zip" download>下载课堂包 ↓</a>
+  <a class="ghost-box kit-guide" href="./classroom.txt" hidden>打开课堂活动单 ↗</a><a class="return-key" href="#machines">← 返回选台</a></section>
+</main><script src="./core/lab-manifest.js?v=20261203-2"></script>
+<script src="./core/bootstrap.js?v=20261203-2"></script>
+</body>
 </html>

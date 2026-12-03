@@ -1,0 +1,47 @@
+﻿模型街机厅 · 课堂活动单
+AI TRAINING ARCADE / CLASSROOM EDITION
+
+开始
+把整个 ZIP 解压到同一文件夹，在桌面浏览器中打开 index.html。所有字体、图案、模型和关卡都在包内。可把解压后的文件夹复制到学生电脑或 U 盘。默认中文，右上角可以切换英文和投影时使用的浅色主题。所有人都可以从关卡编号直接选关。
+
+画布操作：拖动空白区域平移，滚轮或双指缩放。「全景」恢复整场。键盘聚焦画布后可用方向键、+、−、0。手机可切换模型画面和训练操作。
+
+15 分钟双人活动 · 注意力混音台
+一人操作，一人预测。交换角色时保留屏幕上的状态。
+
+00–03 分钟　左右选到 Self-Attention，按 START 开局。第一关先选查询 B，把温度留在 1。提交前，记录 B=7 得到了多少权重。只改温度到 0.5，再记录一次并提交。
+03–07 分钟　交换角色，进入第二关。预测两条 A 记录会怎样分享权重。找出一种让两条记录都收到至少 40% 的设置。解释为什么输出里同时含有值 2 和值 4。
+07–11 分钟　第三关把查询移到了序列中间。只开关遮罩，比较未来的 C=7 在两次实验中的权重。记录哪项操作能使它恰好等于零。
+11–15 分钟　换到 Transformer「词元接线台」第三关。保持 B=2，只交换 A 和 C。记录交换前后 ?B 的预测和三个候选值的概率。讨论为什么相同的键值记录会被同一个模型读出不同结果。
+
+学生记录
+关卡 ______  我只改了 ______  我预测 ______
+改动前的读数 ______  改动后的读数 ______  我的解释 ____________________
+
+教师参考
+注意力第一关的同名键在低温下占比超过 90%。第二关可选 A 和温度 0.5，让两项 A 都达到 40%。第三关选择 C、0.5 并开启因果遮罩。低温会重新分配可见键之间的权重，遮罩会移除未来位置。
+词元接线台使用随包固定的小型双头解码器。第三关中，网络在 B=2 的条件下也会出错。交换另两条记录改变上下文，最后一行的隐藏表示及预测概率都会变化。可以打开「实验台」从头训练另一组权重。
+另选活动：CNN 移动同一个卷积核捕获两个斜线中心。RNN 比较同一反馈系数对长记忆和改写的影响。LSTM 在 OUT 拍前决定何时写入、保留和读出。机器学习区有八台保留轮次与预算的训练器，适合做第二组对照实验。
+
+────────────────────────────────
+
+ENGLISH / TEACHER & STUDENT SHEET
+
+Unzip the entire folder and open index.html in a desktop browser. Everything runs locally. Share the folder by USB or copy it to classroom computers. Use EN in the top bar to switch language. Students may select any numbered round.
+
+Drag the scene to pan, wheel or pinch to zoom, and press Fit to reset. Focus the canvas frame for arrows, +, - and 0. On small screens use Playfield and Controls in a training lab.
+
+A 15-minute paired experiment
+0–3 min. Select Self-Attention on the arcade floor and press START. Choose query B and leave temperature at 1. Record the weight of B=7. Change only temperature to 0.5, record the new weight, and commit.
+3–7 min. Swap roles. In round two, predict how two A records share attention. Get both above 40%. Explain why the mixed output includes both 2 and 4.
+7–11 min. In round three, toggle only the causal mask. Record the weight of the future C=7 before and after. Which control can make this weight exactly zero?
+11–15 min. Open Token Switchboard (Transformer), round three. Keep B=2 and swap A and C. Record the prediction and probabilities for ?B before and after the swap. Explain why changing other records matters.
+
+Record: Round ____  Changed ____  Predicted ____  Before ____  After ____  Explanation __________
+
+Teacher notes
+Use B and 0.5 in the first round, A and 0.5 in the second, and C, 0.5 and a causal mask in the third. Temperature reshapes the distribution. The mask removes future positions. In the decoder, the weights are frozen. Swapping the neighbors changes what the heads mix, the final representation and the readout. Open its workbench to train from scratch.
+
+Source and license: https://github.com/GHOST-AKU/ai-training-arcade
+Game code is licensed under AGPL-3.0-or-later. See LICENSE. Bundled font licenses are in assets/.
+
