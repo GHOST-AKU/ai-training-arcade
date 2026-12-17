@@ -1,5 +1,7 @@
 # AI Training Arcade 👾
 
+[![ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/Q0V82CLC7G)
+
 **玩着玩着，就把 AI 学会了。**
 
 🎮 **[立即进入 AI Training Arcade](https://ghost-aku.github.io/ai-training-arcade/)**
