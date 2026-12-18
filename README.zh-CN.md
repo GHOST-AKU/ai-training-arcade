@@ -1,5 +1,8 @@
 # AI Training Arcade 👾
 
+[![ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/Q0V82CLC7G)
+[![Liberapay](https://img.shields.io/badge/Liberapay-Donate-F6C915?logo=liberapay&logoColor=black)](https://liberapay.com/GHOST_AKU/)
+
 **玩着玩着，就把 AI 学会了。**
 
 🎮 **[立即进入 AI Training Arcade](https://ghost-aku.github.io/ai-training-arcade/)**
